@@ -1,6 +1,6 @@
 import { ChevronRight, Star, Trash2, UserRound } from "lucide-react";
 import { useState } from "react";
-import { Chip, Empty, Header, photoOf, Sheet, Thumb } from "../components/ui";
+import { Chip, Empty, FoodIcon, Header, Sheet, Thumb, photoOf } from "../components/ui";
 import { useData } from "../lib/data";
 import { activeKeys } from "../lib/diet";
 import { rName, useT, zName } from "../lib/i18n";
@@ -42,13 +42,14 @@ function AccountCard() {
       {f.err && <p className="error" role="alert">{t(f.err)}</p>}<div className="sheet-actions"><button type="button" className="btn ghost" onClick={close}>{t("cancel")}</button><button className={`btn ${sheet === "del" ? "red" : ""}`} disabled={f.busy}>{t(sheet === "pw" ? "saveBtn" : "delAcc")}</button></div></form></Sheet>}</section>;
 }
 
+const DIET_ICON: Record<string, string> = { halal: "halal", hindu: "hindu", vegan: "vegan", vegetarian: "vegan", low_spice: "spice" };
 export function MyPage() {
   const { t, L, lang } = useT(), s = useStore((x) => x), keys = activeKeys(s.prefs), rec = useRec(), { user } = useAccount(), [ask, setAsk] = useState(false);
   // 회원은 로그인한 채로 기록만 비운다. 비운 내용은 서버에도 반영된다.
   const erase = () => { if (user) { setState({ saved: [], visited: [], reviews: [], recent: [], prefs: NO_PREFS }); setAsk(false); } else { wipe(); go("welcome", true); } };
   return <div className="screen with-nav mypage"><Header title={t("mypage")} />{!storageOk && <p className="toast" role="alert">{t("storageFail")}</p>}
     <section className="card profile"><span className="avatar"><UserRound size={26} aria-hidden /></span><div><b>{s.profile?.nick || t("guest")}</b>{s.profile?.from && <small>{s.profile.from}</small>}</div><a href="#/profile">{t("editProfile")}</a></section><AccountCard />
-    <section className="card"><h2>{t("resTitle")}</h2><div className="chips col">{keys.length ? keys.map((k) => <Chip key={k} tone="tan">{L(k)}</Chip>) : <span className="note">{t("none")}</span>}</div><a className="right-link" href="#/restrictions">{t("editRes")}</a></section>
+    <section className="card"><h2>{t("resTitle")}</h2><div className="chips col">{keys.length ? keys.map((k) => <Chip key={k} tone="tan">{DIET_ICON[k] && <FoodIcon k={DIET_ICON[k]} />}{L(k)}</Chip>) : <span className="note">{t("none")}</span>}</div><a className="right-link" href="#/restrictions">{t("editRes")}</a></section>
     <section className="card"><h2>{t("recent")}</h2>{s.recent.length ? s.recent.slice(0, 4).map((id) => <Item key={id} id={id} />) : <p className="note">{t("none")}</p>}</section>
     <section className="card"><h2>{t("myReviews")}</h2>{s.reviews.length ? s.reviews.map((r) => { const x = rec.byId.get(r.rid)?.r; return <a className="review-row" key={r.rid} href={`#/review/${encodeURIComponent(r.rid)}`}><b>{x ? rName(x, lang) : t("notFound")}</b><span aria-label={`${r.stars}${t("stars")}`}>{"★".repeat(r.stars)}<i>{"★".repeat(5 - r.stars)}</i></span>{(r.ate || r.comment) && <small>{[r.ate, r.comment].filter(Boolean).join(" · ")}</small>}</a>; }) : <p className="note">{t("none")}</p>}</section>
     <section className="card settings"><h2>{t("settings")}</h2><div className="set"><span>{t("lang")}</span><LanguagePicker /></div>{t("aiTranslated") && <p className="note">{t("aiTranslated")}</p>}<label className="set"><span>{t("offlineToggle")}<small>{t("offlineToggleD")}</small></span><input type="checkbox" checked={s.offlineMap} onChange={(e) => setState({ offlineMap: e.target.checked })} /></label>

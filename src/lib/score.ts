@@ -34,7 +34,9 @@ export const distanceScore = (m: number, halfLife: number) => (Number.isFinite(m
 /** (n·R + C·m) / (n + C). 리뷰가 0개면 사전 평균 m을 그대로 쓴다. */
 export const bayesian = (n: number, mean: number, prior: number, strength: number) => (n + strength > 0 ? (n * mean + strength * prior) / (n + strength) : prior);
 
-export function isForeignFriendly(r: Restaurant) { return (r.fo ?? []).some((f) => f.v >= 1); }
+/** 외국인 응대 근거. 2021년에 끝난 관광공사 안내서 수록 여부는 화면에만 보여주고 점수에는 넣지 않는다. */
+const foreignFacts = (r: Restaurant) => (r.fo ?? []).filter((f) => f.k !== "kto_guide");
+export function isForeignFriendly(r: Restaurant) { return foreignFacts(r).some((f) => f.v >= 1); }
 
 export function scoreZone(zone: Zone, eligible: Scored[], ask: Scored[], total: number, from: LatLng, cfg: ScoreConfig = DEFAULT_CONFIG): ZoneResult {
   const weighted = eligible.reduce((s, x) => s + x.e.weight, 0);
@@ -43,7 +45,7 @@ export function scoreZone(zone: Zone, eligible: Scored[], ask: Scored[], total: 
   for (const { r } of eligible) if (r.rt && r.rt.n > 0) { n += r.rt.n; sum += r.rt.n * r.rt.avg; rated++; }
   const bayes = bayesian(n, n ? sum / n : 0, cfg.priorMean, cfg.priorStrength);
   const categories = new Set(eligible.map((x) => x.r.c)).size;
-  const foreignKnown = eligible.filter((x) => x.r.fo?.length).length, foreignYes = eligible.filter((x) => isForeignFriendly(x.r)).length;
+  const foreignKnown = eligible.filter((x) => foreignFacts(x.r).length).length, foreignYes = eligible.filter((x) => isForeignFriendly(x.r)).length;
   const parts: Parts = {
     count: countScore(weighted, cfg), distance: distanceScore(dist, cfg.halfLife), rating: clamp((bayes - 1) / 4),
     diversity: clamp(categories / cfg.diversityRef), foreign: eligible.length ? foreignYes / eligible.length : 0,

@@ -16,7 +16,7 @@ export function MapScreen() {
   const { t, lang, L, ko } = useT(), rec = useRec(), { query } = useRoute();
   const { prefs, start, radius, offlineMap } = useStore((s) => s);
   const ask = query.get("list") === "ask", zid = query.get("zone");
-  const [all, setAll] = useState(false), [msg, setMsg] = useState(""), [local, setLocal] = useState(false), [fail, setFail] = useState(false), [why, setWhy] = useState(false), [tall, setTall] = useState(false), [limit, setLimit] = useState(20);
+  const [all, setAll] = useState(false), [msg, setMsg] = useState(""), [local, setLocal] = useState(false), [fail, setFail] = useState(false), [why, setWhy] = useState(false), [tall, setTall] = useState(false), [limit, setLimit] = useState(20), [open, setOpen] = useState(false);
   const askZones = useMemo(() => [...rec.ranked, ...rec.askOnly].filter((z) => z.ask.length).sort((a, b) => b.ask.length - a.ask.length || a.dist - b.dist || a.zone.id - b.zone.id), [rec]);
   const list = ask ? askZones : rec.ranked, best = ask ? null : list[0] ?? null;
   const selected = zid !== null ? [...rec.ranked, ...rec.askOnly].find((z) => String(z.zone.id) === zid) ?? null : null;
@@ -41,7 +41,7 @@ export function MapScreen() {
     {msg && <p className="toast" role="alert">{msg}<button onClick={() => setMsg("")}>{t("close")}</button></p>}
     <div className="map-wrap">
       {fail ? <div className="map-list"><p className="note">{t("mapFail")}</p>{zoneRows(list.slice(0, 30))}</div>
-        : <Guard fallback={<div className="map-list"><p className="note">{t("mapFail")}</p>{zoneRows(list.slice(0, 30))}</div>}><Suspense fallback={loading}><ZoneMap key={offlineMap ? "local" : "net"} zones={zones} ask={ask} bestId={best?.zone.id ?? null} selected={selected} start={start} forceLocal={offlineMap} bottom={selected ? 330 : 250} onSelect={(z) => { setTall(false); nav({ zone: z }); }} onLocal={setLocal} onFail={() => setFail(true)} /></Suspense></Guard>}
+        : <Guard fallback={<div className="map-list"><p className="note">{t("mapFail")}</p>{zoneRows(list.slice(0, 30))}</div>}><Suspense fallback={loading}><ZoneMap key={offlineMap ? "local" : "net"} zones={zones} ask={ask} bestId={best?.zone.id ?? null} selected={selected} start={start} forceLocal={offlineMap} bottom={selected ? 330 : 140} onSelect={(z) => { setTall(false); nav({ zone: z }); }} onLocal={setLocal} onFail={() => setFail(true)} /></Suspense></Guard>}
       {local && !fail && <span className="local-tag">{t("offlineMap")}</span>}
       {list.length > 3 && !selected && !fail && <button className="map-toggle" onClick={() => setAll(!all)} aria-pressed={all}>{all ? t("showTop") : `${t("showAll")} ${list.length}`}</button>}
 
@@ -50,10 +50,11 @@ export function MapScreen() {
         {!ask && askZones.length > 0 && <button className="btn ghost" onClick={() => nav({ ask: true })}>{t("seeAsk")} ({nAsk})</button>}</Empty></div>}
 
       {!selected && list.length > 0 && !fail && <section className="peek" aria-label={t("zoneList")}>
-        {keys.length > 0 && <div className="chips">{keys.map((k) => <Chip key={k} tone="tan">{L(k)}</Chip>)}</div>}
+        <button className="grip" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={t("zoneList")}>{open ? <ChevronDown size={18} /> : <ChevronUp size={18} />}</button>
+        {open && keys.length > 0 && <div className="chips">{keys.map((k) => <Chip key={k} tone="tan">{L(k)}</Chip>)}</div>}
         {nAsk > 0 && <div className="tabs" role="tablist"><button role="tab" aria-selected={!ask} onClick={() => nav({ ask: false })}>{t("matched")} {nMet}</button><button role="tab" aria-selected={ask} onClick={() => nav({ ask: true })}>{t("askTab")} {nAsk}</button></div>}
-        {zoneRows(list.slice(0, 3))}
-        {!ask && rec.outside > 0 && <button className="link-btn out" onClick={() => setState({ radius: null })}>{t("outOfRange")} ({rec.outside}) · {t("widen")}</button>}</section>}
+        {zoneRows(list.slice(0, open ? 3 : 1))}
+        {open && !ask && rec.outside > 0 && <button className="link-btn out" onClick={() => setState({ radius: null })}>{t("outOfRange")} ({rec.outside}) · {t("widen")}</button>}</section>}
 
       {selected && <section className={`zone-sheet ${tall ? "tall" : ""}`} aria-label={zName(selected.zone, lang)}>
         <button className="grip" onClick={() => setTall(!tall)} aria-label={tall ? t("close") : t("more")}>{tall ? <ChevronDown size={18} /> : <ChevronUp size={18} />}</button>

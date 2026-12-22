@@ -13,7 +13,7 @@ powershell -ExecutionPolicy Bypass -File scripts/verify.ps1 -E2E
 
 ## 남은 일
 
-- 원래 팀 마스코트와 기획 자료의 공개 사용 여부를 팀원에게 확인
+- 팀 시연 영상을 공개해도 되는지 팀원에게 확인 (영상 속 음식 사진과 지도의 권리 포함)
 - 프로젝트 라이선스를 팀원과 결정
 - 식단 근거 확대: 식당에 직접 확인한 정보를 `data/curated/diet_evidence.json`에 출처와 함께 추가
 - AI로 번역한 6개 언어를 원어민에게 검수받기
@@ -32,3 +32,5 @@ powershell -ExecutionPolicy Bypass -File scripts/verify.ps1 -E2E
 | 체인점 알레르기 표 링크 | `src/lib/chains.ts` |
 | 데이터 병합 규칙 | `pipeline/build.py` (바꾼 뒤 `pipeline/validate.py`) |
 | 화면 캡처 | `node scripts/shots.mjs <출력 폴더> <언어>` (임시 DB로 서버를 켠 뒤) |
+| 앱 시연 영상 | `node scripts/record.mjs <프레임 폴더>` 후 `python scripts/encode.py <프레임 폴더> <출력 이름>` |
+| 캐릭터와 앱 아이콘 | `python scripts/mascot.py <발표 자료.pdf>` (`pymupdf` 필요) |

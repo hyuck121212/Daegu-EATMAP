@@ -27,6 +27,7 @@ test("처음 온 사용자: 언어 → 제약 → 홈 → 지도 → 구역 → 
   const n = Number(await page.locator(".zone-dot.best").textContent()); await expect(page.locator(".zone-sheet .row")).toHaveCount(n);
   await page.getByRole("button", { name: /Why this zone/ }).click(); await expect(page.locator(".why .bar")).toHaveCount(5);
   await page.locator(".zone-sheet .row").first().click(); const name = (await page.locator(".detail h1").textContent())!;
+  const [pic, title] = [(await page.locator(".hero .fe").boundingBox())!, (await page.locator(".detail h1").boundingBox())!]; expect(pic.y + pic.height, "분류 그림이 식당 이름을 가리지 않는다").toBeLessThan(title.y);
   await expect(page.locator(".check", { hasText: "Halal" }).locator(".ev a").first()).toHaveAttribute("href", /^http/);
   await page.getByRole("button", { name: "Show to staff" }).click(); await expect(page.locator(".staff")).toContainText("할랄"); await page.keyboard.press("Escape"); await expect(page.locator(".staff")).toHaveCount(0);
   await page.getByRole("button", { name: "Mark as Visited" }).click(); await page.getByRole("button", { name: "Save Restaurant" }).click();
@@ -104,6 +105,11 @@ for (const [w, h] of [[320, 568], [390, 844], [1280, 900]] as const) test(`가�
     const bad = await page.evaluate(() => { const f = document.querySelector(".phone")!.getBoundingClientRect(); return [...document.querySelectorAll<HTMLElement>(".phone button, .phone a, .phone h1, .phone h2, .phone p")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && !e.closest(".cat-scroll, .maplibregl-map") && (r.right > f.right + 1 || r.left < f.left - 1 || (e.matches("button, .btn, .pill") && r.height < 32)); }).map((e) => `${e.tagName}.${e.className} ${e.textContent?.slice(0, 20)}`); });
     expect(bad, `${lang}/${s}`).toEqual([]);
   }
+});
+test("PC에서도 화면마다 앱 틀의 너비가 같다", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 }); await open(page, "home", HALAL); const w: number[] = [];
+  for (const s of ["home", "map", "spots", "saved", "mypage", "restrictions"]) { await page.goto(`#/${s}`); await expect(page.locator(".screen")).toBeVisible(); w.push((await page.locator(".phone").boundingBox())!.width); }
+  expect(new Set(w)).toEqual(new Set([440]));
 });
 test("키보드만으로 제약을 고르고, 모든 버튼에 이름이 있다", async ({ page }) => {
   await open(page, "restrictions"); await page.locator(".rcard-main").first().focus(); await page.keyboard.press("Enter"); await expect(page.locator("dialog")).toBeVisible(); await page.keyboard.press("Escape"); await expect(page.locator("dialog")).toHaveCount(0); await expect(page.locator(".rcard-main").first()).toHaveAttribute("aria-pressed", "true");

@@ -7,9 +7,9 @@ import { back, go } from "../lib/router";
 import type { Scored } from "../lib/score";
 import type { Restaurant } from "../lib/types";
 
-const mascot = `${import.meta.env.BASE_URL}icons/mascot.svg`;
-export const Mascot = ({ size = 150 }: { size?: number }) => <img src={mascot} width={size} height={size * 0.917} alt="" />;
-export const Logo = () => <span className="logo" aria-label="Daegu EATMAP"><b>Daegu<br />EATMAP</b><img src={mascot} width={42} height={39} alt="" /></span>;
+const mascot = `${import.meta.env.BASE_URL}icons/mascot.webp`;
+export const Mascot = ({ size = 150 }: { size?: number }) => <img src={mascot} width={size} height={size * 0.866} alt="" />;
+export const Logo = () => <span className="logo" aria-label="Daegu EATMAP"><b>Daegu<br />EATMAP</b><img src={mascot} width={56} height={48} alt="" /></span>;
 
 export function Header({ title, onBack }: { title: string; onBack?: boolean }) {
   const { t } = useT();
@@ -26,10 +26,12 @@ export function Done({ title, sub }: { title: string; sub: string }) {
   return <div className="screen center done" role="status"><span className="done-mark"><Check size={44} strokeWidth={3} /></span><h2>{title}</h2><p>{sub}</p></div>;
 }
 
-const EMOJI: Record<string, string> = { korean: "🍚", bbq: "🥩", chicken: "🍗", noodle: "🍜", soup: "🍲", seafood: "🐟", snack: "🍢", cafe: "☕", bakery: "🥐", western: "🍝", chinese: "🥟", japanese: "🍱", asian: "🍛", pub: "🍻", market: "🛍️", culture: "🏛️", street: "🏘️", theme: "🎡", heritage: "🏯", nature: "🌳", prayer: "🕌" };
+const CATS = ["halal", "hindu", "vegan", "spice", "korean", "bbq", "chicken", "noodle", "soup", "seafood", "snack", "cafe", "bakery", "western", "chinese", "japanese", "asian", "pub", "market", "culture", "street", "theme", "heritage", "nature"];
+/** 음식 제한과 분류 그림 (Fluent Emoji, MIT). 기기마다 이모지 모양이 달라지지 않도록 파일로 넣었다. */
+export const FoodIcon = ({ k }: { k: string }) => <img className="fe" src={`${import.meta.env.BASE_URL}icons/food/${k === "prayer" ? "halal" : CATS.includes(k) ? k : "other"}.svg`} alt="" />;
 /** 실제 사진이 없으면 분류 그림을 보여준다. 다른 곳의 음식 사진으로 대신하지 않는다. */
 export function Thumb({ photo, cat, className = "thumb", alt = "" }: { photo?: string; cat: string; className?: string; alt?: string }) {
-  return photo ? <img className={className} src={asset(photo)} alt={alt} loading="lazy" /> : <span className={`${className} thumb-cat c-${cat}`} aria-hidden>{EMOJI[cat] ?? "🍽️"}</span>;
+  return photo ? <img className={className} src={asset(photo)} alt={alt} loading="lazy" /> : <span className={`${className} thumb-cat c-${cat}`} aria-hidden><FoodIcon k={cat} /></span>;
 }
 export const photoOf = (r: Restaurant) => (r.ph ? `photos/${r.ph}.webp` : undefined);
 

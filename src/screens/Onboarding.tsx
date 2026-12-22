@@ -1,6 +1,6 @@
 import { Check, ChevronDown, Globe, SlidersHorizontal, TriangleAlert } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Done, Header, Logo, Mascot, Sheet } from "../components/ui";
+import { Done, FoodIcon, Header, Logo, Mascot, Sheet } from "../components/ui";
 import { useData } from "../lib/data";
 import { evaluate } from "../lib/diet";
 import { login, signup, updateMe, useAccount } from "../lib/account";
@@ -91,7 +91,7 @@ export function Restrictions() {
   if (ok) return <Done title={t("selDone")} sub={t("selDoneSub")} />;
 
   const tap = (k: Card) => { const on = isOn[k](p); if (k === "allergy" || k === "other") { setSheet(k); return; } set(turn[k](!on)); if (!on && k !== "spice") setSheet(k); };
-  const cards: [Card, React.ReactNode][] = [["halal", "🕌"], ["hindu", "🙏"], ["vegan", "🥬"], ["allergy", <TriangleAlert size={38} strokeWidth={1.8} />], ["spice", "🌶️"], ["other", null]];
+  const cards: [Card, React.ReactNode][] = [["halal", <FoodIcon k="halal" />], ["hindu", <FoodIcon k="hindu" />], ["vegan", <FoodIcon k="vegan" />], ["allergy", <TriangleAlert size={38} strokeWidth={1.8} />], ["spice", <FoodIcon k="spice" />], ["other", null]];
   const detail = (k: Card) => k === "vegan" ? (p.vegan ? L("vegan") : L("vegetarian")) : k === "allergy" ? p.allergens.map(L).join(", ") : k === "halal" ? t(`hl_${p.halalLevel}`) : k === "other" ? [p.noPork && L("no_pork"), p.noBeef && L("no_beef"), p.noSeafood && L("no_seafood"), p.glutenFree && L("gluten_free")].filter(Boolean).join(", ") : k === "spice" && p.spiceRequired ? t("spiceReq") : "";
 
   return <div className="screen restrictions"><h1>{t("selTitle1")}<br />{t("selTitle2")}</h1>

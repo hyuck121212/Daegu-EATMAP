@@ -57,6 +57,7 @@
 - 평점은 달서구 공개 리뷰의 실제 별점만 사용하며, 리뷰 본문은 싣지 않습니다.
 - 관광식당 지정은 표시만 하고 외국인 응대 점수에는 넣지 않습니다. 지정 기준에 외국어 응대가 포함되는지 확인하지 못했습니다.
 - 업소 사진은 외관만 사용하고, 감지된 얼굴은 흐리게 처리했습니다. 사진이 없는 곳에는 다른 음식 사진 대신 업종 그림을 보여줍니다.
+- 상호에 구분 기호로 들어 있던 세미콜론은 가운뎃점으로 바꿨습니다.
 - 휴대전화 번호와 이메일은 저장하지 않습니다.
 
 ## 한계
@@ -90,6 +91,7 @@ python -m venv .venv
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | 간이 지도, 일부 식단 태그 | ODbL 1.0, © OpenStreetMap contributors |
 | [OpenFreeMap](https://openfreemap.org) | 온라인 지도 | 앱에서 직접 연결. 지도 조각을 저장소에 담지 않음 |
 | [Pretendard](https://github.com/orioncactus/pretendard), [Blinker](https://fontsource.org/fonts/blinker) | 글꼴 | SIL OFL 1.1 |
+| [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (Microsoft) | 음식 제약과 분류 아이콘 | MIT ([전문](../public/icons/food/LICENSE.txt)) |
 
 `public/data/basemap.json`과 `osm_tags.json`은 OpenStreetMap에서 만든 데이터이므로 ODbL 조건을 따릅니다.
 

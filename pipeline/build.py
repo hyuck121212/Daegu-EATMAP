@@ -47,7 +47,7 @@ def load_base():
         stats["food_rows"] += 1
         if not in_daegu(lat, lng):
             stats["bad_coord"] += 1; continue
-        name = r["상호명"] + (" " + r["지점명"] if r["지점명"] and r["지점명"] not in r["상호명"] else "")
+        name = clean_name(r["상호명"] + (" " + r["지점명"] if r["지점명"] and r["지점명"] not in r["상호명"] else ""))
         if r["상권업종소분류명"] in EXCLUDED:
             stats["excluded_category"] += 1; continue
         dk = (norm_name(name), key)
@@ -153,7 +153,7 @@ def main():
                 c = M.coord(a)
                 if c:
                     k = addr_key(a)
-                    s = {"id": stable_id("p", norm_name(r[name]), *k), "n": r[name], "c": "korean", "sub": "", "gu": c[2], "dong": c[3], "ldong": c[4], "addr": f"대구광역시 {c[2]} {k[0]} {k[1]}{'-' + k[2] if k[2] else ''}",
+                    s = {"id": stable_id("p", norm_name(r[name]), *k), "n": clean_name(r[name]), "c": "korean", "sub": "", "gu": c[2], "dong": c[3], "ldong": c[4], "addr": f"대구광역시 {c[2]} {k[0]} {k[1]}{'-' + k[2] if k[2] else ''}",
                          "key": k, "lat": c[0], "lng": c[1], "op": (sid, SRC[sid]["version"][:4] + "-" + SRC[sid]["version"][4:6])}
                     shops.append(s); M.by_addr[k].append(s); M.by_name[norm_name(s["n"])].append(s); st["added"] += 1
             if not s:

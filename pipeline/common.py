@@ -45,6 +45,11 @@ def load_json(p):
     return json.loads(Path(p).read_text("utf-8"))
 
 
+def clean_name(s):
+    """원본에 구분 기호로 들어 있는 세미콜론을 읽기 쉬운 가운뎃점으로 바꾼다."""
+    return re.sub(r"\s*;+\s*", "·", s).strip("· ")
+
+
 def norm_name(s):
     s = re.sub(r"\(주\)|㈜|주식회사", "", s)
     s = re.sub(r"\([^)]*\)", "", s) or s
