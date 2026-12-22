@@ -1,0 +1,38 @@
+{
+  "name": "daegu-eatmap",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Foreign visitors' food-restriction-first dining zone recommender for Daegu",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "experiment": "vitest run --config vitest.experiment.config.ts",
+    "data:check": "node scripts/check-data.mjs"
+  },
+  "dependencies": {
+    "@fontsource/blinker": "^5.3.1",
+    "lucide-react": "^0.555.0",
+    "maplibre-gl": "^5.24.2",
+    "pretendard": "^1.3.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "5.9",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  }
+}

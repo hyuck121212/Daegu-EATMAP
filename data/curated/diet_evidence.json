@@ -1,0 +1,781 @@
+{
+ "note": "원문을 확인해 옮긴 식단 근거. trust: official(지자체·공공기관) / press(언론) / directory(민간 목록). 근거가 없는 업소는 넣지 않는다. 공식 할랄 인증(halal_certified) 업소는 대구에서 확인되지 않았다.",
+ "restaurants": [
+  {
+   "name": "뉴살라딘 경대점",
+   "name_en": "New Saladin (Daehak-ro Branch)",
+   "address": "대구광역시 북구 대학로 79",
+   "evidence": [
+    {
+     "claim": "self_certified",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/sub/halal.asp?snm=137",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "무슬림 자가인증"
+    },
+    {
+     "claim": "self_certified",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Self Certified"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Curry",
+     "Tandoori Chicken"
+    ],
+    "price": "10,000–16,000",
+    "cuisine": "Indian"
+   }
+  },
+  {
+   "name": "뉴살라딘 계명대점",
+   "name_en": "New Saladin (Keimyung Univ. Branch)",
+   "address": "대구광역시 달서구 계대동문로 17",
+   "evidence": [
+    {
+     "claim": "self_certified",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/sub/halal.asp?snm=137",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "무슬림 자가인증"
+    },
+    {
+     "claim": "self_certified",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Self Certified"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Curry",
+     "Tandoori Chicken"
+    ],
+    "price": "10,000",
+    "hours": "11:00-23:00",
+    "cuisine": "Indian"
+   }
+  },
+  {
+   "name": "바라지레스토랑",
+   "name_en": "Balaji",
+   "address": "대구광역시 중구 동성로 73",
+   "evidence": [
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/sub/halal.asp?snm=137",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "무슬림 프렌들리"
+    },
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Muslim Friendly"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Tandoori Chicken",
+     "Chicken Tikka Masala"
+    ],
+    "price": "3,000–16,000",
+    "hours": "10:00-22:00",
+    "cuisine": "Indian/Nepalese"
+   }
+  },
+  {
+   "name": "타라",
+   "name_en": "Tara",
+   "address": "대구광역시 중구 달구벌대로 2109-25",
+   "evidence": [
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/sub/halal.asp?snm=137",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "무슬림 프렌들리"
+    },
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Muslim Friendly"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Tandoori Chicken",
+     "Chicken Tikka Masala"
+    ],
+    "price": "7,000–16,000",
+    "hours": "11:00-22:00",
+    "cuisine": "Indian/Nepalese"
+   }
+  },
+  {
+   "name": "인도방랑기",
+   "name_en": "Indo Bangnanggi",
+   "address": "대구광역시 북구 대학로 81",
+   "evidence": [
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/sub/halal.asp?snm=137",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "무슬림 프렌들리"
+    },
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Muslim Friendly"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Tandoori Chicken",
+     "Aloo Gobi Curry"
+    ],
+    "price": "12,000–16,000",
+    "hours": "10:30-22:00",
+    "cuisine": "Indian"
+   }
+  },
+  {
+   "name": "타지마할인 코리아",
+   "name_en": "Taj Mahal in Korea",
+   "address": "대구광역시 수성구 달구벌대로 3224",
+   "evidence": [
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/sub/halal.asp?snm=137",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "무슬림 프렌들리"
+    },
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Muslim Friendly"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Chicken Curry",
+     "Chicken Tikka"
+    ],
+    "price": "10,900–14,900",
+    "hours": "11:30-22:00",
+    "cuisine": "Indian"
+   }
+  },
+  {
+   "name": "삼수장어",
+   "name_en": "Samsoo Jangeo (Sincheondong-ro Branch)",
+   "address": "대구광역시 수성구 신천동로 442",
+   "evidence": [
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/sub/halal.asp?snm=137",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "무슬림 프렌들리"
+    },
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Muslim Friendly"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Set Menu with Grilled Eel and Eel Soup"
+    ],
+    "price": "8,000–25,000",
+    "hours": "11:30-21:30",
+    "cuisine": "Korean"
+   }
+  },
+  {
+   "name": "삼수장어",
+   "name_en": "Samsoo Jangeo (Dusan Ogeori Branch)",
+   "address": "대구광역시 수성구 무학로 123",
+   "evidence": [
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Muslim Friendly"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Set Menu with Grilled Eel and Eel Soup"
+    ],
+    "price": "8,000–25,000",
+    "hours": "11:30-21:30",
+    "cuisine": "Korean"
+   }
+  },
+  {
+   "name": "뉴살라딘 동성로점",
+   "name_en": "New Saladin Downtown",
+   "address": "대구광역시 중구 동성로3길 67",
+   "evidence": [
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/sub/halal.asp?snm=137",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "무슬림 프렌들리"
+    },
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Muslim Friendly"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Tandoori Chicken",
+     "Chicken Biryani"
+    ],
+    "price": "10,000–18,000",
+    "hours": "11:00-23:00",
+    "cuisine": "Indian"
+   }
+  },
+  {
+   "name": "라가",
+   "name_en": "Raga Indian Restaurant",
+   "address": "대구광역시 수성구 신매로16길 45",
+   "evidence": [
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/sub/halal.asp?snm=137",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "무슬림 프렌들리"
+    },
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Muslim Friendly"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Rogan Josh",
+     "Mutton Do Pyaza"
+    ],
+    "price": "12,000–15,000",
+    "hours": "11:30-15:00, 17:00-21:30",
+    "cuisine": "Indian"
+   }
+  },
+  {
+   "name": "사마르칸트",
+   "name_en": "Samarkand (Daegu Branch)",
+   "address": "대구광역시 중구 동성로 59",
+   "evidence": [
+    {
+     "claim": "muslim_friendly",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Muslim Friendly"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Lamb Skewers",
+     "Lamb Chop"
+    ],
+    "price": "5,000–12,000",
+    "cuisine": "Uzbek"
+   }
+  },
+  {
+   "name": "연화정삼계탕",
+   "name_en": "Yeonhwajeong Samgyetang",
+   "address": "대구광역시 달성군 논공읍 비슬로 1596",
+   "evidence": [
+    {
+     "claim": "pork_free",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/sub/halal.asp?snm=137",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "포크프리"
+    },
+    {
+     "claim": "pork_free",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Pork-Free"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Ginseng Chicken Soup"
+    ],
+    "price": "13,000–19,000",
+    "hours": "10:00-21:30",
+    "cuisine": "Korean"
+   }
+  },
+  {
+   "name": "벚꽃나들버섯집",
+   "name_en": "Beokkotnadeul Beoseotjip",
+   "address": "대구광역시 달성군 옥포읍 옥포로 8",
+   "evidence": [
+    {
+     "claim": "pork_free",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/sub/halal.asp?snm=137",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "포크프리"
+    },
+    {
+     "claim": "pork_free",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Pork-Free"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Spicy Mushroom Soup",
+     "Mushroom Hot Pot"
+    ],
+    "price": "8,500–55,000",
+    "hours": "10:00-22:00",
+    "cuisine": "Korean"
+   }
+  },
+  {
+   "name": "주왕산삼계탕현풍점",
+   "name_en": "Juwangsan Samgyetang",
+   "address": "대구광역시 달성군 현풍읍 비슬로 584",
+   "evidence": [
+    {
+     "claim": "pork_free",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/sub/halal.asp?snm=137",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "포크프리"
+    },
+    {
+     "claim": "pork_free",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Pork-Free"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Ginseng Chicken Soup with Shingled Hedgehog Mushroom"
+    ],
+    "price": "13,000–17,000",
+    "hours": "10:00-21:00",
+    "cuisine": "Korean"
+   }
+  },
+  {
+   "name": "원조현풍박소선할매집곰탕",
+   "name_en": "Wonjo Hyeonpung Park So-Seon Halmaejip Gomtang",
+   "address": "대구광역시 달성군 현풍읍 현풍중앙로 56-1",
+   "evidence": [
+    {
+     "claim": "pork_free",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/sub/halal.asp?snm=137",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "포크프리"
+    },
+    {
+     "claim": "pork_free",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Pork-Free"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Beef Bone Soup",
+     "Beef Tripe Soup"
+    ],
+    "price": "11,000–55,000",
+    "hours": "09:00-21:00",
+    "cuisine": "Korean"
+   }
+  },
+  {
+   "name": "버섯골",
+   "name_en": "Beoseotgol",
+   "address": "대구광역시 달성군 논공읍 논공로5길 125",
+   "evidence": [
+    {
+     "claim": "pork_free",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/sub/halal.asp?snm=137",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "포크프리"
+    },
+    {
+     "claim": "pork_free",
+     "trust": "official",
+     "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
+     "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
+     "date": "2021-12",
+     "checked": "2026-12-22",
+     "wording": "Pork-Free"
+    }
+   ],
+   "kto": {
+    "menu": [
+     "Bulgogi with Mushroom",
+     "Fried King Oyster Mushroom"
+    ],
+    "price": "10,000–15,000",
+    "hours": "10:00-22:00",
+    "cuisine": "Korean"
+   }
+  },
+  {
+   "name": "하이타이",
+   "name_en": "Hi Thai",
+   "address": "대구광역시 중구 공평로 53",
+   "evidence": [
+    {
+     "claim": "vegan_options",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/food/food2.asp?idx=1086&snm=86&tc=L1-13",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "비건 메뉴도 주문 가능하며"
+    }
+   ]
+  },
+  {
+   "name": "녹야원",
+   "name_en": "Nokyawon",
+   "address": "대구광역시 북구 동암로 128-10",
+   "evidence": [
+    {
+     "claim": "vegan_options",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/food/food2.asp?idx=961&snm=86&tc=L1-13",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "정식 주문 시 비건 가능"
+    }
+   ]
+  },
+  {
+   "name": "인도가는길",
+   "name_en": null,
+   "address": "대구광역시 중구 동덕로14길 11",
+   "evidence": [
+    {
+     "claim": "vegetarian_options",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/food/food2.asp?idx=1439&snm=86&tc=L1-13",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "채식 메뉴 주문가능 - 야채 커리, 달 커리"
+    }
+   ]
+  },
+  {
+   "name": "미성당",
+   "name_en": null,
+   "address": "대구광역시 중구 명덕로 93",
+   "evidence": [
+    {
+     "claim": "vegetarian_options",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/food/food2.asp?idx=1417&snm=86&tc=L1-13",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "채식메뉴 - 납작만두"
+    }
+   ]
+  },
+  {
+   "name": "스톡홀름샐러드",
+   "name_en": "Stockholm Salad",
+   "address": "대구광역시 동구 경대로 80",
+   "evidence": [
+    {
+     "claim": "vegetarian_options",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/food/food2.asp?idx=1433&snm=86&tc=L1-13",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "채식 샐러드 뷔페"
+    }
+   ]
+  },
+  {
+   "name": "명산가",
+   "name_en": null,
+   "address": "대구광역시 동구 공항로 140",
+   "evidence": [
+    {
+     "claim": "vegetarian_options",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/food/food2.asp?idx=1431&snm=86&tc=L1-13",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "채식 메뉴 주문가능 - 섬나물비빔밥, 곤드레밥, 연잎밥 등"
+    }
+   ]
+  },
+  {
+   "name": "삼영식당",
+   "name_en": null,
+   "address": "대구광역시 동구 갓바위로 246",
+   "evidence": [
+    {
+     "claim": "vegetarian_options",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/food/food2.asp?idx=70&snm=86&tc=L1-13",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "채식메뉴 주문가능 - 메밀칼국수, 순두부찌개 등"
+    }
+   ]
+  },
+  {
+   "name": "꽃피는산골",
+   "name_en": null,
+   "address": "대구광역시 달성군 가창면 삼산길 5",
+   "evidence": [
+    {
+     "claim": "vegetarian_options",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/food/food2.asp?idx=1443&snm=86&tc=L1-13",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "전 메뉴 채식 가능"
+    }
+   ]
+  },
+  {
+   "name": "달비골보리밥",
+   "name_en": null,
+   "address": "대구광역시 달서구 상인서로10길 38",
+   "evidence": [
+    {
+     "claim": "vegetarian_options",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/food/food2.asp?idx=1436&snm=86&tc=L1-13",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "채식 메뉴 주문가능 - 보리밥, 콩국수, 부추전 등"
+    }
+   ]
+  },
+  {
+   "name": "두릿골보리밥",
+   "name_en": null,
+   "address": "대구광역시 달서구 야외음악당로45길 74",
+   "evidence": [
+    {
+     "claim": "vegetarian_options",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/food/food2.asp?idx=1438&snm=86&tc=L1-13",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "채식 메뉴 주문가능 - 가마솥 보리밥"
+    }
+   ]
+  },
+  {
+   "name": "고령보리밥",
+   "name_en": null,
+   "address": "대구광역시 달서구 달구벌대로 1651-3",
+   "evidence": [
+    {
+     "claim": "vegetarian_options",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/food/food2.asp?idx=1435&snm=86&tc=L1-13",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "채식 메뉴 주문가능 - 보리비빔밥"
+    }
+   ]
+  },
+  {
+   "name": "애기똥풀",
+   "name_en": null,
+   "address": "대구광역시 달서구 앞산순환로 195",
+   "evidence": [
+    {
+     "claim": "vegetarian_options",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/food/food2.asp?idx=1426&snm=86&tc=L1-13",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "채식 메뉴로 산나물 꽃 비빔밥 한상을 판매"
+    }
+   ]
+  },
+  {
+   "name": "명인",
+   "name_en": null,
+   "address": "대구광역시 서구 국채보상로 21",
+   "evidence": [
+    {
+     "claim": "vegetarian_options",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/food/food2.asp?idx=1434&snm=86&tc=L1-13",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "한식뷔페 중 채식 메뉴 - 쌈 야채, 나물 등"
+    }
+   ]
+  },
+  {
+   "name": "세복해물찜",
+   "name_en": null,
+   "address": "대구광역시 서구 국채보상로48길 37",
+   "evidence": [
+    {
+     "claim": "vegetarian_options",
+     "trust": "official",
+     "source": "대구푸드(대구광역시)",
+     "url": "https://www.daegufood.go.kr/kor/food/food2.asp?idx=779&snm=86&tc=L1-13",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "채식메뉴 주문가능 - 연잎정식"
+    }
+   ]
+  },
+  {
+   "name": "더커먼",
+   "name_en": "The Common",
+   "address": "대구광역시 중구 국채보상로 741",
+   "evidence": [
+    {
+     "claim": "vegan_options",
+     "trust": "press",
+     "source": "Harper's Bazaar Korea",
+     "url": "https://www.harpersbazaar.co.kr/article/1863252",
+     "date": "2024-04-16",
+     "checked": "2026-12-22",
+     "wording": "비건 레스토랑과 카페"
+    }
+   ]
+  },
+  {
+   "name": "베지로운",
+   "name_en": "Bakery Vegeloun",
+   "address": "대구광역시 동구 송라로16길 11",
+   "evidence": [
+    {
+     "claim": "vegan_options",
+     "trust": "directory",
+     "source": "spinach.guide",
+     "url": "https://spinach.guide/venues/bakery-vegeloun-216365",
+     "date": "2026-12-21",
+     "checked": "2026-12-22",
+     "wording": "Everything on the menu is vegan."
+    }
+   ]
+  }
+ ]
+}

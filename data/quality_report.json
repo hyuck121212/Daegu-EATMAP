@@ -1,0 +1,219 @@
+{
+ "base": {
+  "food_rows": 36775,
+  "excluded_category": 1556,
+  "duplicate": 308,
+  "kept": 34911
+ },
+ "join": {
+  "dalseo_matna_store": {
+   "rows": 87,
+   "matched": 79,
+   "unmatched": 8
+  },
+  "moi_goodprice": {
+   "rows": 513,
+   "matched": 419,
+   "unmatched": 94
+  },
+  "daegu_goodprice": {
+   "rows": 522,
+   "matched": 428,
+   "unmatched": 94
+  },
+  "daegu_foodstreet_store": {
+   "rows": 1977,
+   "matched": 1055,
+   "unmatched": 922
+  },
+  "junggu_matzip": {
+   "rows": 147,
+   "unmatched": 68,
+   "matched": 79
+  },
+  "daegu_travel_shop": {
+   "rows": 30,
+   "matched": 28,
+   "added": 3,
+   "unmatched": 2
+  },
+  "daegu_tour_restaurant": {
+   "rows": 152,
+   "matched": 144,
+   "added": 21,
+   "unmatched": 8
+  },
+  "namgu_model": {
+   "rows": 57,
+   "matched": 55,
+   "added": 5,
+   "unmatched": 2
+  },
+  "donggu_model": {
+   "rows": 46,
+   "matched": 44,
+   "added": 5,
+   "unmatched": 2
+  },
+  "donggu_matzip": {
+   "rows": 33,
+   "matched": 33,
+   "added": 1
+  },
+  "donggu_5mi": {
+   "rows": 36,
+   "added": 3,
+   "matched": 34,
+   "unmatched": 2
+  },
+  "dalseo_matna": {
+   "rows": 223,
+   "matched": 216,
+   "unmatched": 7,
+   "added": 26
+  },
+  "daegu_safe": {
+   "rows": 2647,
+   "unmatched": 693,
+   "matched": 1954
+  },
+  "baeknyeon": {
+   "rows": 83,
+   "unmatched": 28,
+   "matched": 55
+  },
+  "gunwi_food": {
+   "rows": 364,
+   "matched": 217,
+   "unmatched": 147
+  },
+  "dalseo_review": {
+   "rows": 1639,
+   "matched": 448,
+   "unmatched": 1118,
+   "no_rating": 73
+  },
+  "diet_evidence": {
+   "rows": 32,
+   "not_operating": 3,
+   "matched": 29
+  },
+  "world_food": {
+   "rows": 383,
+   "matched": 115,
+   "unmatched": 268
+  },
+  "osm": {
+   "rows": 1403,
+   "matched": 605,
+   "diet": 5
+  }
+ },
+ "foodstreet_menu_rows": 72350,
+ "evidence_not_operating": [
+  {
+   "name": "뉴살라딘 경대점",
+   "address": "대구광역시 북구 대학로 79",
+   "claims": [
+    "self_certified"
+   ]
+  },
+  {
+   "name": "사마르칸트",
+   "address": "대구광역시 중구 동성로 59",
+   "claims": [
+    "muslim_friendly"
+   ]
+  },
+  {
+   "name": "꽃피는산골",
+   "address": "대구광역시 달성군 가창면 삼산길 5",
+   "claims": [
+    "vegetarian_options"
+   ]
+  }
+ ],
+ "attraction_steps": {
+  "rows": 311,
+  "merged": 32,
+  "skipped": 71,
+  "no_coord": 24,
+  "geocoded": 32,
+  "kept": 187
+ },
+ "built_at": "2026-12-22T20:01:24+09:00",
+ "restaurants_total": 34975,
+ "restaurants_detail": 3387,
+ "by_gu": {
+  "달서구": 6910,
+  "동구": 4733,
+  "수성구": 5397,
+  "중구": 3722,
+  "북구": 5588,
+  "서구": 2535,
+  "군위군": 408,
+  "달성군": 3255,
+  "남구": 2427
+ },
+ "detail_by_gu": {
+  "수성구": 551,
+  "서구": 293,
+  "동구": 476,
+  "남구": 281,
+  "달서구": 540,
+  "중구": 393,
+  "북구": 437,
+  "달성군": 272,
+  "군위군": 144
+ },
+ "coverage": {
+  "menu": 1891,
+  "price": 1529,
+  "rating": 88,
+  "foreign_known": 1119,
+  "foreign_yes": 213,
+  "phone": 3136,
+  "hours": 176,
+  "photo": 82,
+  "zone": 3211,
+  "diet_evidence": 30
+ },
+ "evidence_claims": {
+  "muslim_friendly": 8,
+  "halal_menu_reported": 1,
+  "vegetarian_options": 12,
+  "vegan_options": 4,
+  "pork_free": 5,
+  "self_certified": 1
+ },
+ "menus": {
+  "translated": 13205,
+  "menus": 19692
+ },
+ "menu_translation_sources": {
+  "menu_i18n_wonju": 66164,
+  "menu_i18n_ydp": 87648,
+  "menu_i18n_gwangju": 58514
+ },
+ "hansik_dishes": 800,
+ "rating": {
+  "reviews_with_rating": 1566,
+  "prior_mean": 4.709,
+  "shops": 88
+ },
+ "zones": 150,
+ "attractions": 187,
+ "base_by_gu": {
+  "중구": 3329,
+  "동구": 4257,
+  "서구": 2242,
+  "남구": 2146,
+  "북구": 5151,
+  "수성구": 4846,
+  "달서구": 6370,
+  "달성군": 2983,
+  "군위군": 264
+ },
+ "ambiguous_matches": 256,
+ "osm_tags": 434
+}

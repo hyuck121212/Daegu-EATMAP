@@ -1,0 +1,44 @@
+# Private working references (not for GitHub)
+/reference/
+/CLAUDE_TASK.md
+/START_HERE.txt
+/data/raw/
+/data/private/
+/local-private/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+local.properties
+google-services.json
+service-account*.json
+credentials*.json
+
+# Dependencies and generated files
+node_modules/
+.next/
+dist/
+build/
+out/
+coverage/
+playwright-report/
+test-results/
+.cache/
+.vite/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.gradle/
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
