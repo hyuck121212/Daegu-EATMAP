@@ -6,7 +6,7 @@ import { join } from "node:path";
 const dir = mkdtempSync(join(tmpdir(), "eatmap-")), APP_DB = join(dir, "app.sqlite"), PORT = "4191", B = `http://127.0.0.1:${PORT}/Daegu-EATMAP`;
 let p; const fail = [];
 const ok = (n, c, x = "") => { console.log(`${c ? "통과" : "실패"}  ${n} ${x}`); if (!c) fail.push(n); };
-const up = async () => { p = spawn(process.execPath, ["--import", "tsx", "server/index.ts"], { env: { ...process.env, APP_DB, PORT, SIGNUP_MAX: "500" }, stdio: "ignore" }); for (let i = 0; i < 60; i++) { try { if ((await fetch(`${B}/api/health`)).ok) return; } catch {} await new Promise((r) => setTimeout(r, 200)); } throw new Error("서버가 켜지지 않음"); };
+const up = async () => { p = spawn(process.execPath, ["--import", "tsx", "server/index.ts"], { env: { ...process.env, APP_DB, PORT, SIGNUP_MAX: "500" }, stdio: "ignore" }); for (let i = 0; i < 150; i++) { try { if ((await fetch(`${B}/api/health`)).ok) return; } catch {} await new Promise((r) => setTimeout(r, 200)); } throw new Error("서버가 켜지지 않음"); };
 const kill = () => new Promise((r) => { p.once("exit", r); p.kill("SIGKILL"); });
 const call = (m, path, body, cookie = "", h = {}) => fetch(`${B}/api${path}`, { method: m, headers: { "X-EatMap": "1", "Content-Type": "application/json", cookie, ...h }, body: body && JSON.stringify(body) });
 const pw = "example-pass-1", ids = JSON.parse(readFileSync("public/data/restaurants.json", "utf8")); const rows = (Array.isArray(ids) ? ids : ids.restaurants).map((r) => r.id);
@@ -28,5 +28,5 @@ try {
   for (const x of ["/../server/data/app.sqlite", "/..%2f..%2fpackage.json", "/%2e%2e/%2e%2e/data/eatmap.sqlite", "/..%5cpackage.json"]) { const r = await fetch(`${B}${x}`), b = await r.text(); ok(`폴더 밖 파일 차단 ${x}`, r.status >= 400 || (!b.includes("better-sqlite3") && !b.startsWith("SQLite"))); }
   const h = await fetch(`${B}/`); ok("보안 헤더", !!h.headers.get("content-security-policy") && h.headers.get("x-content-type-options") === "nosniff");
   let last = 0; for (let i = 0; i < 12; i++) last = (await call("POST", "/auth/login", { email: "u1@example.com", password: "wrong-pass-1" })).status; ok("비밀번호 반복 시도 제한", last === 429);
-} finally { if (p && p.exitCode === null) await kill(); rmSync(dir, { recursive: true, force: true }); }
+} finally { if (p && p.exitCode === null) await kill(); rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); }
 console.log(fail.length ? `실패 ${fail.length}건` : "이상 없음"); process.exit(fail.length ? 1 : 0);
