@@ -24,10 +24,10 @@ function osmEvidence(o: OsmTag | undefined, key: string, claim: string): Evidenc
     ? [{ c: claim, t: "crowd", s: "OpenStreetMap", u: `https://www.openstreetmap.org/${o.osm}`, d: "2026-12", k: "2026-12-22", w: `diet:${key}=${o.diet[key]}` }] : [];
 }
 
-/** 근거 목록에서 상태를 정한다. 공식 1건이면 확인, 공공데이터 1건이나 독립 출처 2곳이면 보고됨, 그 외 1건은 '확인 필요'. */
+/** 근거 목록에서 상태를 정한다. 공식 1건이면 확인, 공공데이터 1건이나 독립 출처 2곳이면 보고됨, 그 외 1건은 '확인 필요'. 끝난 제도의 분류(past)는 독립 출처로 세지 않는다. */
 function judge(ev: Evidence[]): [Status, Basis] {
   if (ev.some((e) => e.t === "official")) return ["met", "verified"];
-  if (ev.some((e) => e.t === "dataset") || new Set(ev.map((e) => e.s)).size >= 2) return ["met", "reported"];
+  if (ev.some((e) => e.t === "dataset") || new Set(ev.filter((e) => e.t !== "past").map((e) => e.s)).size >= 2) return ["met", "reported"];
   return ev.length ? ["ask", "none"] : ["unknown", "none"];
 }
 
@@ -46,7 +46,7 @@ function strictChecks(r: Restaurant, p: Prefs, osm?: OsmTag): Check[] {
     // 공공데이터 표시 1건이나 '돼지고기 없음'은 할랄 충족으로 보지 않는다.
     if (ok.some((e) => e.t === "official")) out.push({ key: "halal", status: "met", basis: "verified", note: `halal.${ok.reduce((a, b) => (rank[a.c] >= rank[b.c] ? a : b)).c}`, ev: ok });
     else if (osm?.diet?.halal === "no") out.push({ key: "halal", status: "not_met", basis: "reported", note: "halal.no", ev: [] });
-    else if (weak.length) out.push({ key: "halal", status: "ask", basis: "none", note: tier.length ? "halal.lower" : of("pork_free").length ? "halal.pork_free" : "halal.reported", ev: weak });
+    else if (weak.length) out.push({ key: "halal", status: "ask", basis: "none", note: tier.some((e) => e.t === "past" && rank[e.c] >= need) ? "halal.past" : tier.length ? "halal.lower" : of("pork_free").length ? "halal.pork_free" : "halal.reported", ev: weak });
     else out.push({ key: "halal", status: "unknown", basis: "none", note: "no_info", ev: [] });
   }
   if (p.vegan) {

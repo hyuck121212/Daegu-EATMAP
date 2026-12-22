@@ -1,11 +1,11 @@
-// 실제 앱 화면을 모바일 크기로 캡처한다. 사용: npm run preview 를 켠 뒤 node scripts/shots.mjs [출력폴더] [ko|en]
+// 실제 앱 화면을 모바일 크기로 캡처한다. 사용: 임시 DB(APP_DB)로 npm start를 켠 뒤 node scripts/shots.mjs [출력폴더] [언어]. 화면 속 회원은 가상 인물이다.
 import { mkdirSync } from "node:fs";
 import { chromium, devices } from "@playwright/test";
 const out = process.argv[2] ?? "docs/screenshots", lang = process.argv[3] ?? "en";
 mkdirSync(out, { recursive: true });
-const base = "http://localhost:4173/Daegu-EATMAP/";
+const base = process.env.SHOT_URL ?? "http://localhost:4180/Daegu-EATMAP/";
 const b = await chromium.launch({ channel: process.env.E2E_CHANNEL ?? "msedge" });
-const c = await b.newContext({ ...devices["Pixel 7"], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.5, locale: lang === "ko" ? "ko-KR" : "en-US", serviceWorkers: "block" });
+const c = await b.newContext({ ...devices["Pixel 7"], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.5, locale: lang === "ko" ? "ko-KR" : lang, serviceWorkers: "block" });
 const p = await c.newPage(), errors = []; p.setDefaultTimeout(9000);
 p.on("pageerror", (e) => errors.push("pageerror " + e.message)); p.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 const shot = async (n, wait = 350) => { await p.waitForTimeout(wait); await p.screenshot({ path: `${out}/${n}.png` }); };
@@ -13,7 +13,8 @@ const at = async (h) => { await p.evaluate((x) => { location.hash = x; }, h); aw
 const mapReady = async () => { await p.waitForSelector('[data-ready="true"]', { timeout: 25000 }); await p.waitForTimeout(2200); };
 await p.goto(base); await p.waitForSelector(".splash"); await p.screenshot({ path: `${out}/01-splash.png` });
 await p.waitForSelector(".hello"); await shot("02-welcome");
-await p.click('.onboarding .pill'); await p.waitForSelector(".restrictions");
+await p.click('.bottom-link a'); await p.waitForSelector(".create"); const f = p.locator(".field");
+await f.nth(0).fill("Ana"); await f.nth(1).fill(`ana${Date.now() % 1e4}@example.com`); await f.nth(2).fill("example-pass-1"); await f.nth(3).fill("Indonesia"); for (const i of [0, 1]) await p.locator(".agree input").nth(i).check(); await shot("02b-signup"); await p.click('.onboarding .pill'); await p.waitForSelector(".restrictions");
 await p.locator(".rcard-main").nth(0).click(); await shot("03-halal-level"); await p.locator(".sheet-actions .btn").nth(1).click();
 await p.locator(".rcard-main").nth(4).click(); await shot("04-restrictions");
 await p.click(".pill.wide"); await p.waitForSelector(".done"); await shot("05-completed", 200);
@@ -29,10 +30,11 @@ await p.waitForSelector(".nearby"); await shot("14-nearby", 700);
 await p.click(".two-links .red"); await shot("15-attractions", 700);
 await p.fill(".search input", "수성못"); await p.waitForTimeout(400); await p.locator(".row").first().click(); await shot("16-attraction", 700);
 await at("/spots"); await shot("17-spots"); await at("/saved"); await shot("18-saved"); await at("/visited"); await shot("19-visited");
-await p.locator(".item-actions a").first().click(); await p.locator(".yn button").first().click(); await p.locator(".dq button").first().click(); await p.locator(".box input").fill("Lamb curry"); await p.locator(".stars button").nth(4).click(); await shot("20-review");
-await p.click(".review .pill"); await shot("21-mypage", 500); await at("/about"); await shot("22-about");
+await p.locator(".item-actions a").first().click(); await p.locator(".yn button").first().click(); await p.locator(".dq button").first().click(); await p.locator(".box input").fill("Lamb curry"); await p.locator(".stars button").nth(4).click(); await p.locator(".agree input").check(); await shot("20-review");
+await p.click(".review .pill"); await shot("21-mypage", 900); await p.locator(".settings").last().scrollIntoViewIfNeeded(); await shot("21b-account"); await at("/about"); await shot("22-about");
 await at("/restrictions"); await p.locator(".link-btn").last().click(); await p.locator(".rcard-main").nth(5).click(); await p.locator(".opts input").nth(0).check(); await p.locator(".sheet-actions .btn").nth(1).click(); await p.locator(".rcard-main").nth(4).click(); await p.click(".pill.wide"); await mapReady(); await shot("23-map-nopork-mild");
 await p.click(".map-toggle"); await shot("24-map-all", 900); await p.click(".map-toggle"); await p.locator(".zone-dot.best").click(); await p.waitForTimeout(900); await p.locator(".zone-sheet .row").first().click(); await p.waitForSelector(".detail"); await shot("25-detail-menu", 700); await p.locator(".panel.menu").scrollIntoViewIfNeeded(); await p.locator(".menu-row").nth(4).scrollIntoViewIfNeeded(); await shot("26-menu");
 await at("/restrictions"); await p.locator(".rcard-main").nth(3).click(); await p.locator(".pick label").nth(4).click(); await shot("27-allergy"); await p.locator(".sheet-actions .btn").nth(1).click(); await p.click(".pill.wide"); await p.waitForSelector(".map-empty"); await shot("28-empty", 1500);
 await p.locator(".map-empty .btn.ghost").click(); await shot("29-ask", 1500);
+await at("/visited"); await p.locator(".item a").first().click(); await p.waitForSelector(".traveler"); await p.locator(".traveler").scrollIntoViewIfNeeded(); await shot("30-traveler", 700);
 console.log(errors.length ? "ERRORS\n" + errors.join("\n") : "no console errors"); await b.close();

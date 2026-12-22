@@ -1,3 +1,6 @@
+/** 시연 영상의 언어 목록과 같다. */
+export const LANG_IDS = ["en", "id", "ko", "zh", "ja", "vi", "th", "es"] as const;
+export type Lang = (typeof LANG_IDS)[number];
 /** pipeline/dishes.py의 TAGS와 순서가 같아야 한다. */
 export const TAGS = ["pork", "beef", "poultry", "fish", "shrimp", "crab", "shellfish", "squid", "egg", "milk", "wheat", "buckwheat", "peanut", "soy", "nuts", "spicy", "mild", "alcohol"] as const;
 export type Tag = (typeof TAGS)[number];
@@ -5,7 +8,8 @@ export const BIT = Object.fromEntries(TAGS.map((t, i) => [t, 1 << i])) as Record
 /** 주재료를 가리키는 태그. 이 중 하나도 없으면 메뉴의 재료를 '알 수 없음'으로 본다. */
 export const INGREDIENT_MASK = TAGS.filter((t) => !["spicy", "mild", "alcohol"].includes(t)).reduce((m, t) => m | BIT[t], 0);
 
-export type Trust = "official" | "dataset" | "press" | "crowd" | "directory" | "listing";
+/** past: 끝난 공식 제도의 분류. 단서로만 쓰고 충족 근거로 보지 않는다. */
+export type Trust = "official" | "past" | "dataset" | "press" | "crowd" | "directory" | "listing";
 export interface Evidence { c: string; t: Trust; s: string; u: string; d: string; k: string; w: string }
 /** [메뉴명, 가격(0=미확인), 태그 비트, 번역 번호(-1=없음), 출처 번호] */
 export type Menu = [string, number, number, number, number];

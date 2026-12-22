@@ -94,9 +94,9 @@
    "no_rating": 73
   },
   "diet_evidence": {
-   "rows": 32,
-   "not_operating": 3,
-   "matched": 29
+   "rows": 38,
+   "not_operating": 4,
+   "matched": 34
   },
   "world_food": {
    "rows": 383,
@@ -131,6 +131,13 @@
    "claims": [
     "vegetarian_options"
    ]
+  },
+  {
+   "name": "나른한책방",
+   "address": "대구광역시 북구 대천로18길 4-24",
+   "claims": [
+    "vegan_options"
+   ]
   }
  ],
  "attraction_steps": {
@@ -141,9 +148,9 @@
   "geocoded": 32,
   "kept": 187
  },
- "built_at": "2026-12-22T20:01:24+09:00",
+ "built_at": "2026-12-22T20:52:50+09:00",
  "restaurants_total": 34975,
- "restaurants_detail": 3387,
+ "restaurants_detail": 3390,
  "by_gu": {
   "달서구": 6910,
   "동구": 4733,
@@ -156,9 +163,9 @@
   "남구": 2427
  },
  "detail_by_gu": {
-  "수성구": 551,
+  "수성구": 552,
   "서구": 293,
-  "동구": 476,
+  "동구": 478,
   "남구": 281,
   "달서구": 540,
   "중구": 393,
@@ -175,14 +182,14 @@
   "phone": 3136,
   "hours": 176,
   "photo": 82,
-  "zone": 3211,
-  "diet_evidence": 30
+  "zone": 3216,
+  "diet_evidence": 35
  },
  "evidence_claims": {
   "muslim_friendly": 8,
   "halal_menu_reported": 1,
   "vegetarian_options": 12,
-  "vegan_options": 4,
+  "vegan_options": 9,
   "pork_free": 5,
   "self_certified": 1
  },
@@ -201,15 +208,15 @@
   "prior_mean": 4.709,
   "shops": 88
  },
- "zones": 150,
+ "zones": 151,
  "attractions": 187,
  "base_by_gu": {
   "중구": 3329,
-  "동구": 4257,
+  "동구": 4255,
   "서구": 2242,
   "남구": 2146,
   "북구": 5151,
-  "수성구": 4846,
+  "수성구": 4845,
   "달서구": 6370,
   "달성군": 2983,
   "군위군": 264

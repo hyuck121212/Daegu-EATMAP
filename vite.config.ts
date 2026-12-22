@@ -5,6 +5,8 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   base: process.env.BASE_PATH ?? "/Daegu-EATMAP/",
   plugins: [react()],
+  server: { proxy: { "^/.*/api/": "http://localhost:4180" } }, // 개발할 때는 npm start로 켠 서버를 함께 쓴다
+  preview: { proxy: {} }, // 서버 없이 배포한 상태를 그대로 확인한다
   build: { target: "es2022", chunkSizeWarningLimit: 1100, rollupOptions: { output: { manualChunks: { maplibre: ["maplibre-gl"] } } } },
-  test: { include: ["tests/unit/**/*.test.ts"] },
+  test: { include: ["tests/{unit,server}/**/*.test.ts"] },
 });

@@ -1,16 +1,17 @@
 import { useSyncExternalStore } from "react";
-import type { Lang } from "./i18n";
-import { ALLERGENS, NO_PREFS, type Allergen, type Prefs } from "./types";
+import { ALLERGENS, LANG_IDS, NO_PREFS, type Allergen, type Lang, type Prefs } from "./types";
 
-/** 모든 기록은 이 기기의 localStorage에만 저장한다. 위치·식단 선택을 외부로 보내지 않는다. */
+/** 화면이 읽는 기록은 localStorage에 둔다. 로그인하면 account.ts가 회원 기록을 서버와 맞춘다. 위치는 어디에도 보내지 않는다. */
 export interface Mark { id: string; at: string }
-export interface Review { rid: string; safe: boolean | null; diet: string[]; ate: string; comment: string; stars: number; at: string }
+export interface Review { rid: string; safe: boolean | null; diet: string[]; ate: string; comment: string; stars: number; share?: boolean; at: string }
 export interface Start { id: string; lat: number; lng: number }
 export interface State {
   lang: Lang; profile: { nick: string; from: string } | null; onboarded: boolean; prefs: Prefs; start: Start; radius: number | null; offlineMap: boolean;
   saved: Mark[]; visited: Mark[]; reviews: Review[]; recent: string[];
 }
 const KEY = "daegu-eatmap.v1";
+/** 서버와 마지막으로 맞춘 상태를 두는 자리(account.ts) */
+export const SYNC_KEY = "daegu-eatmap.sync";
 /** 기본 탐색 범위(m). null이면 대구 전체 */
 export const DEFAULT_RADIUS = 3000;
 export const DEFAULT_START: Start = { id: "dongseongno", lat: 35.8692, lng: 128.5958 };
@@ -33,29 +34,36 @@ export function sanitize(raw: unknown, lang: Lang = "en"): State {
   prefs.allergens = ALLERGENS.filter((a) => arr(p.allergens).includes(a)) as Allergen[];
   const s = o.start, okStart = s && typeof s.id === "string" && Number.isFinite(s.lat) && Number.isFinite(s.lng);
   return {
-    lang: ["ko", "en", "ja", "zh"].includes(o.lang) ? o.lang : d.lang, profile: o.profile && typeof o.profile === "object" ? { nick: str(o.profile.nick, 30), from: str(o.profile.from, 30) } : null,
+    lang: LANG_IDS.includes(o.lang) ? o.lang : d.lang, profile: o.profile && typeof o.profile === "object" ? { nick: str(o.profile.nick, 30), from: str(o.profile.from, 30) } : null,
     onboarded: o.onboarded === true, prefs: prefs as unknown as Prefs, start: okStart ? { id: s.id, lat: s.lat, lng: s.lng } : d.start, radius: o.radius === null || (typeof o.radius === "number" && o.radius > 0) ? o.radius : d.radius, offlineMap: o.offlineMap === true,
     saved: marks(o.saved), visited: marks(o.visited), recent: [...new Set(arr(o.recent).filter((x) => typeof x === "string"))].slice(0, 12) as string[],
-    reviews: arr(o.reviews).filter((r) => typeof r?.rid === "string" && r.stars >= 1 && r.stars <= 5).map((r) => ({ rid: r.rid, safe: typeof r.safe === "boolean" ? r.safe : null, diet: arr(r.diet).filter((x) => typeof x === "string"), ate: str(r.ate, 100), comment: str(r.comment, 1000), stars: r.stars, at: str(r.at) })),
+    reviews: arr(o.reviews).filter((r) => typeof r?.rid === "string" && r.stars >= 1 && r.stars <= 5).map((r) => ({ rid: r.rid, safe: typeof r.safe === "boolean" ? r.safe : null, diet: arr(r.diet).filter((x) => typeof x === "string"), ate: str(r.ate, 100), comment: str(r.comment, 1000), stars: r.stars, share: r.share === true, at: str(r.at) })),
   };
 }
 
 export const toggleMark = (list: Mark[], id: string, at = new Date().toISOString()) => (list.some((m) => m.id === id) ? list.filter((m) => m.id !== id) : [{ id, at }, ...list]);
 export const upsertReview = (list: Review[], r: Review) => [r, ...list.filter((x) => x.rid !== r.rid)];
 
-const browserLang = (): Lang => (typeof navigator !== "undefined" && navigator.language?.startsWith("ko") ? "ko" : "en");
-function load(): State { try { return sanitize(JSON.parse(localStorage.getItem(KEY) ?? "null"), browserLang()); } catch { return initial(browserLang()); } }
+const browserLang = (): Lang => LANG_IDS.find((l) => typeof navigator !== "undefined" && navigator.language?.toLowerCase().startsWith(l)) ?? "en";
+function load(): State {
+  let raw: unknown = null;
+  try { raw = JSON.parse(localStorage.getItem(KEY) ?? "null"); } catch { /* 손상된 기록 */ }
+  // 기록이 없거나 손상됐으면 맞춘 상태도 버린다. 남겨 두면 사용자가 모두 지운 것으로 보고 서버 기록까지 지우게 된다.
+  if (!raw || typeof raw !== "object") try { localStorage.removeItem(SYNC_KEY); } catch { /* 저장이 막힌 브라우저 */ }
+  return sanitize(raw, browserLang());
+}
 
 const inBrowser = typeof window !== "undefined";
 let state = inBrowser ? load() : initial();
 export let storageOk = true;
 const subs = new Set<() => void>();
 export const getState = () => state;
+export const subscribe = (f: () => void) => { subs.add(f); return () => void subs.delete(f); };
 export function setState(patch: Partial<State> | ((s: State) => Partial<State>)) {
   state = { ...state, ...(typeof patch === "function" ? patch(state) : patch) };
   try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; } catch { storageOk = false; }
   subs.forEach((f) => f());
 }
-export function wipe() { try { localStorage.removeItem(KEY); } catch { /* 저장이 막힌 브라우저 */ } state = initial(state.lang); subs.forEach((f) => f()); }
+export function wipe() { try { localStorage.removeItem(KEY); localStorage.removeItem(SYNC_KEY); } catch { /* 저장이 막힌 브라우저 */ } state = initial(state.lang); subs.forEach((f) => f()); }
 export function useStore<T>(sel: (s: State) => T): T { return useSyncExternalStore((f) => { subs.add(f); return () => void subs.delete(f); }, () => sel(state)); }
 if (inBrowser) window.addEventListener("storage", (e) => { if (e.key === KEY) { state = load(); subs.forEach((f) => f()); } });

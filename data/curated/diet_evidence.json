@@ -1,5 +1,5 @@
 {
- "note": "원문을 확인해 옮긴 식단 근거. trust: official(지자체·공공기관) / press(언론) / directory(민간 목록). 근거가 없는 업소는 넣지 않는다. 공식 할랄 인증(halal_certified) 업소는 대구에서 확인되지 않았다.",
+ "note": "원문을 확인해 옮긴 식단 근거. trust: official(지자체·공공기관) / press(언론) / directory(민간 목록). 근거가 없는 업소는 넣지 않는다. 공식 할랄 인증(halal_certified) 업소는 대구에서 확인되지 않았다. past는 2021년에 끝난 한국관광공사 무슬림 친화 분류로, 이것만으로는 충족으로 보지 않는다(쿠키뉴스 2024-03-24 보도).",
  "restaurants": [
   {
    "name": "뉴살라딘 경대점",
@@ -17,7 +17,7 @@
     },
     {
      "claim": "self_certified",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -50,7 +50,7 @@
     },
     {
      "claim": "self_certified",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -84,7 +84,7 @@
     },
     {
      "claim": "muslim_friendly",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -118,7 +118,7 @@
     },
     {
      "claim": "muslim_friendly",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -152,7 +152,7 @@
     },
     {
      "claim": "muslim_friendly",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -186,7 +186,7 @@
     },
     {
      "claim": "muslim_friendly",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -220,7 +220,7 @@
     },
     {
      "claim": "muslim_friendly",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -244,7 +244,7 @@
    "evidence": [
     {
      "claim": "muslim_friendly",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -277,7 +277,7 @@
     },
     {
      "claim": "muslim_friendly",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -311,7 +311,7 @@
     },
     {
      "claim": "muslim_friendly",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -336,7 +336,7 @@
    "evidence": [
     {
      "claim": "muslim_friendly",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -369,7 +369,7 @@
     },
     {
      "claim": "pork_free",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -402,7 +402,7 @@
     },
     {
      "claim": "pork_free",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -436,7 +436,7 @@
     },
     {
      "claim": "pork_free",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -469,7 +469,7 @@
     },
     {
      "claim": "pork_free",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -503,7 +503,7 @@
     },
     {
      "claim": "pork_free",
-     "trust": "official",
+     "trust": "past",
      "source": "한국관광공사 Muslim-Friendly Restaurants in Korea",
      "url": "https://english.visitkorea.or.kr/public/asis/upload/Muslim-friendly_restaurants.pdf",
      "date": "2021-12",
@@ -774,6 +774,111 @@
      "date": "2026-12-21",
      "checked": "2026-12-22",
      "wording": "Everything on the menu is vegan."
+    }
+   ]
+  },
+  {
+   "name": "러빙헛 평화점",
+   "name_en": "Loving Hut",
+   "address": "대구광역시 동구 아양로 18",
+   "evidence": [
+    {
+     "claim": "vegan_options",
+     "trust": "listing",
+     "source": "러빙헛 한국 공식 사이트",
+     "url": "http://www.lovinghut.kr/kr/bbs/board.php?bo_table=vegan_kr&wr_id=1&lang=",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "러빙헛의 모든 요리와 재료는 완전 비건으로 준비하는 것이 필수입니다."
+    },
+    {
+     "claim": "vegan_options",
+     "trust": "directory",
+     "source": "spinach.guide",
+     "url": "https://spinach.guide/venues/loving-hut-216293/",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "Everything on the menu is vegan."
+    }
+   ]
+  },
+  {
+   "name": "오마이베이커리",
+   "name_en": null,
+   "address": "대구광역시 달서구 당산로 87",
+   "evidence": [
+    {
+     "claim": "vegan_options",
+     "trust": "official",
+     "source": "달서맛나 음식점(대구광역시 달서구, 공공데이터포털)",
+     "url": "https://www.data.go.kr/data/15144882/fileData.do",
+     "date": "2026-07-03",
+     "checked": "2026-12-22",
+     "wording": "비건 세이글 샤워도우, 비건 바게트"
+    }
+   ]
+  },
+  {
+   "name": "나른한책방",
+   "name_en": null,
+   "address": "대구광역시 북구 대천로18길 4-24",
+   "evidence": [
+    {
+     "claim": "vegan_options",
+     "trust": "press",
+     "source": "영남일보",
+     "url": "https://www.yeongnam.com/web/view.php?key=20230206010000712",
+     "date": "2023-02-06",
+     "checked": "2026-12-22",
+     "wording": "비건(Vegan·채식주의자)을 위한 식재료만 취급하고 있는 것"
+    }
+   ]
+  },
+  {
+   "name": "제로테이블",
+   "name_en": "Zero Table",
+   "address": "대구광역시 수성구 수성로68길 35-8",
+   "evidence": [
+    {
+     "claim": "vegan_options",
+     "trust": "directory",
+     "source": "spinach.guide",
+     "url": "https://spinach.guide/venues/zero-table-215855/",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "Everything on the menu is vegan."
+    }
+   ]
+  },
+  {
+   "name": "나나베키",
+   "name_en": "Nana Becky",
+   "address": "대구광역시 동구 방촌로 87",
+   "evidence": [
+    {
+     "claim": "vegan_options",
+     "trust": "directory",
+     "source": "spinach.guide",
+     "url": "https://spinach.guide/venues/nana-becky-215976/",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "Everything on the menu is vegan."
+    }
+   ]
+  },
+  {
+   "name": "무시무시",
+   "name_en": "Mushimushi",
+   "address": "대구광역시 중구 공평로 53",
+   "evidence": [
+    {
+     "claim": "vegan_options",
+     "trust": "directory",
+     "source": "spinach.guide",
+     "url": "https://spinach.guide/venues/mushimushi-216274/",
+     "date": null,
+     "checked": "2026-12-22",
+     "wording": "Vegan options are clearly labeled on the menu"
     }
    ]
   }

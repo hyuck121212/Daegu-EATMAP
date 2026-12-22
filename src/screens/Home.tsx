@@ -18,7 +18,7 @@ export function Home() {
   return <div className="screen with-nav home"><header className="header left"><Logo /></header>
     <section className="hero-card" aria-roledescription="carousel"><a href={href}><img src={asset(`places/${s.img}.webp`)} alt={zName(s, lang)} /><span>{zName(s, lang)}</span></a>
       <button className="nav-l" onClick={() => move(-1)} aria-label={t("prev")}><ChevronLeft size={20} /></button><button className="nav-r" onClick={() => move(1)} aria-label={t("next")}><ChevronRight size={20} /></button></section>
-    {best && <a className="best-strip" href="#/map"><span className="dot" aria-hidden /><span><small>{t("best")}</small><b>{zName(best.zone, lang)}</b></span><small>{best.info.eligible}{lang === "ko" ? "곳" : " places"} · {formatDistance(haversine(start, best.zone))}</small><ChevronRight size={16} /></a>}
+    {best && <a className="best-strip" href="#/map"><span className="dot" aria-hidden /><span><small>{t("best")}</small><b>{zName(best.zone, lang)}</b></span><small>{best.info.eligible}{t("results")} · {formatDistance(haversine(start, best.zone))}</small><ChevronRight size={16} /></a>}
     {!best && <a className="best-strip" href="#/map"><span><b>{t("emptyZone")}</b><small>{rec.outside ? `${t("outOfRange")} (${rec.outside})` : t("editRes")}</small></span><ChevronRight size={16} /></a>}
     <div className="grid2 home-grid">{([["map", MapIcon], ["spots", MapPin], ["visited", CircleCheck], ["saved", Bookmark]] as const).map(([k, I]) => <a key={k} className="hcard" href={`#/${k}`}><I size={34} aria-hidden /><b>{t(k)}</b></a>)}</div></div>;
 }

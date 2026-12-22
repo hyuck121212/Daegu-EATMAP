@@ -28,7 +28,7 @@ def check(d):
         if r.get("rt"): need(1 <= r["rt"]["avg"] <= 5 and r["rt"]["n"] > 0, f"{i}: 평점 범위")
         for e in r.get("ev", []):
             need(e["c"] in CLAIMS, f"{i}: 알 수 없는 근거 {e['c']}"); need(e["u"].startswith("http") and e["s"] and e["k"], f"{i}: 근거 출처 누락")
-            need(e["t"] in ("official", "dataset", "press", "crowd", "directory", "listing"), f"{i}: 신뢰 등급 {e['t']}")
+            need(e["t"] in ("official", "past", "dataset", "press", "crowd", "directory", "listing"), f"{i}: 신뢰 등급 {e['t']}")
         need(not re.match(r"01\d", r.get("tel", "")), f"{i}: 휴대전화 번호 포함")
     need(all(z["total"] == sum(r["z"] == z["id"] for r in rest) for z in zones), "구역별 업소 수 불일치")
     for a in att: need(in_daegu(a["lat"], a["lng"]) and a["ko"] and a["s"] < ns, f"관광지 오류 {a['ko']}")

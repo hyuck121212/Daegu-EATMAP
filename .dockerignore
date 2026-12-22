@@ -1,0 +1,14 @@
+.git
+.venv
+node_modules
+dist
+reference
+data/raw
+data/private
+server/data
+test-results
+playwright-report
+docs
+CLAUDE_TASK.md
+START_HERE.txt
+.env*

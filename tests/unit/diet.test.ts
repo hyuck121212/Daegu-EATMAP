@@ -13,6 +13,11 @@ describe("할랄", () => {
     expect(st(self, { halal: true, halalLevel: "self" })).toBe("met");
     expect(st(self, { halal: true, halalLevel: "certified" })).toBe("ask");
   });
+  it("끝난 제도(past)의 분류만으로는 충족시키지 않고, 다른 단서와 합쳐도 독립 출처로 세지 않는다", () => {
+    expect(evaluate(shop({ ev: [ev("muslim_friendly", "past")] }), prefs({ halal: true })).checks[0]).toMatchObject({ status: "ask", note: "halal.past" });
+    expect(st(shop({ ev: [ev("muslim_friendly", "past"), ev("muslim_friendly")] }), { halal: true })).toBe("met");
+    expect(st(shop({ ev: [ev("vegan_options", "past", "가상 기관"), ev("vegan_options", "press", "가상 잡지")] }), { vegan: true })).toBe("ask");
+  });
   it("돼지고기 미사용·공공데이터 표시·크라우드 태그만으로는 충족시키지 않는다", () => {
     expect(st(shop({ ev: [ev("pork_free")] }), { halal: true })).toBe("ask");
     expect(st(shop({ ev: [ev("halal_menu_reported", "dataset")] }), { halal: true })).toBe("ask");

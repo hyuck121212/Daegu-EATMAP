@@ -93,7 +93,7 @@ test("뒤로 가기와 새로고침, 없는 주소", async ({ page }) => {
   await page.goto("#/r/none"); await expect(page.getByText("couldn't find")).toBeVisible(); await page.goto("#/nowhere"); await expect(page.getByText("couldn't find")).toBeVisible();
 });
 test("메뉴명은 고른 언어로 나온다", async ({ page }) => {
-  for (const [lang, re] of [["ja", /[ぁ-んァ-ヶ]/], ["zh", /[\u4e00-\u9fff]/]] as const) { await open(page, "spots"); await page.evaluate(([k, l]) => localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), lang: l })), [KEY, lang] as const); await page.goto(`?${lang}#/spots`); await page.getByLabel("Search name, menu or area").fill("비빔밥"); await page.locator(".row").first().click(); await expect(page.locator(".menu-row b").filter({ hasText: re }).first()).toBeVisible(); }
+  for (const [lang, re] of [["ja", /[ぁ-んァ-ヶ]/], ["zh", /[\u4e00-\u9fff]/]] as const) { await open(page, "spots"); await page.evaluate(([k, l]) => localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), lang: l })), [KEY, lang] as const); await page.goto(`?${lang}#/spots`); await page.getByRole("searchbox").fill("비빔밥"); await page.locator(".row").first().click(); await expect(page.locator(".menu-row b").filter({ hasText: re }).first()).toBeVisible(); }
 });
 test("기록을 모두 삭제하면 처음 상태로 돌아간다", async ({ page }) => { await open(page, "mypage", { ...HALAL, recent: [] }); await page.getByRole("button", { name: "Delete all my data" }).click(); await page.locator("dialog").getByRole("button", { name: "Remove" }).click(); await expect(page.locator(".hello")).toBeVisible(); });
 

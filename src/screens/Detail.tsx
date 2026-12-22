@@ -1,7 +1,11 @@
 import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, CircleCheck, Clock, ExternalLink, MapPin, MessageSquareText, Phone, Star } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Chip, Done, Empty, photoOf, RestaurantRow, Sheet, Thumb } from "../components/ui";
+import { useAccount } from "../lib/account";
+import { api } from "../lib/api";
 import { asset, loadDishes, useData, type Dish } from "../lib/data";
+import { closedText } from "../lib/hours";
+import { chainOf } from "../lib/chains";
 import type { Check } from "../lib/diet";
 import { formatDistance, haversine } from "../lib/geo";
 import { attCat, foreignLangs, menuName, rName, useT, zName } from "../lib/i18n";
@@ -20,7 +24,17 @@ function CheckRow({ c }: { c: Check }) {
   const badge = c.status === "met" ? (c.basis === "verified" ? t("met") : c.basis === "reported" ? t("reported") : t("estimated")) : t(c.status);
   const seen = new Set<string>(), ev = c.ev.filter((e) => { const k = e.s + e.w; return !seen.has(k) && seen.add(k); });
   return <li className="check"><div><b>{L(c.key)}</b><Chip tone={tone}>{badge}</Chip></div><p>{N(c.note)}</p>
-    {ev.map((e) => <p key={e.s + e.w} className="ev"><b>{L(e.c)}</b> “{e.w}” <br /><a href={e.u} {...ext}>{e.s} <ExternalLink size={11} aria-hidden /></a>{e.d && ` · ${e.d} ${t("asOf")}`} · {t("checked")} {e.k}</p>)}</li>;
+    {ev.map((e) => <p key={e.s + e.w} className="ev"><b>{L(e.c)}</b> “{e.w}” <br /><a href={e.u} {...ext}>{e.s} <ExternalLink size={11} aria-hidden /></a>{e.t === "past" ? ` · ${t("pastScheme")}` : e.d && ` · ${e.d} ${t("asOf")}`} · {t("checked")} {e.k}</p>)}</li>;
+}
+
+interface Shared { count: number; average: number | null; items: { name: string; stars: number; safe: boolean | null; diet: string[]; ate: string; comment: string; at: string }[] }
+function TravelerReviews({ id }: { id: string }) {
+  const { t, L } = useT(), { server, sync } = useAccount(), [d, setD] = useState<Shared | null>(null);
+  useEffect(() => { let live = true; if (server === "on" && sync !== "busy") api<Shared>("GET", `/places/${encodeURIComponent(id)}/reviews`).then((x) => live && setD(x)).catch(() => {}); return () => { live = false; }; }, [id, server, sync]);
+  if (server !== "on" || !d) return null;
+  return <section className="panel traveler"><h2>{t("travelerReviews")}{d.count > 0 && <small> ★ {d.average!.toFixed(1)} ({d.count})</small>}</h2>
+    {d.items.map((r, i) => <div className="trv" key={i}><p><b>{r.name}</b> <span aria-label={`${r.stars}${t("stars")}`}>{"★".repeat(r.stars)}</span> <small>{r.at}</small></p><span className="chips">{r.safe !== null && <Chip tone={r.safe ? "green" : "red"}>{t(r.safe ? "suited" : "unsuited")}</Chip>}{r.diet.map((x) => <Chip key={x} tone="gray">{L(x)}</Chip>)}</span>{r.ate && <p>{r.ate}</p>}{r.comment && <p>{r.comment}</p>}</div>)}
+    <p className="note">{t(d.count ? "travelerNote" : "noTraveler")}</p></section>;
 }
 
 export function RestaurantDetail({ id }: { id: string }) {
@@ -36,7 +50,7 @@ export function RestaurantDetail({ id }: { id: string }) {
   const { r, e } = s, osm = data.osm[r.id], src = (i: number) => data.meta.sources[i], restricted = e.checks.length > 0, okSet = new Set(e.okMenus), showOk = e.checks.some((c) => ["no_pork", "no_beef", "no_seafood", "low_spice"].includes(c.key));
   const menus = r.m.map((m, i) => [m, i] as const).filter(([, i]) => !only || okSet.has(i));
   const hours = r.hrs || r.kto?.hours || osm?.hrs, langs = [...new Set((r.fo ?? []).flatMap((f) => f.l ?? []))], survey = r.fo?.find((f) => f.k === "survey");
-  const menuSrc = [...new Set(r.m.map((m) => m[4]))].map(src);
+  const off = r.off && closedText(r.off, lang), chain = chainOf(r.n), menuSrc = [...new Set(r.m.map((m) => m[4]))].map(src);
   const useSaved = () => { setState((x) => ({ saved: toggleMark(x.saved, id) })); if (!saved) setFlash(true); };
   return <div className="screen detail"><div className="hero">{r.ph ? <img src={asset(photoOf(r)!)} alt={rName(r, lang)} /> : <Thumb cat={r.c} className="hero-cat" />}<button className="hero-back" onClick={() => back("map")} aria-label={t("back")}><ArrowLeft size={22} /></button></div>
     <div className="detail-body"><h1>{rName(r, lang)}</h1>{!ko && <p className="sub ko-name" lang="ko">{r.n}</p>}
@@ -45,17 +59,18 @@ export function RestaurantDetail({ id }: { id: string }) {
       <div className="chips"><Chip>{L(r.c)}</Chip>{(r.tags ?? []).map(([k]) => <Chip key={k} tone="gray">{L(k)}</Chip>)}{survey && <Chip tone={survey.v ? "green" : "gray"}>{L(survey.v ? "survey" : "survey0")}</Chip>}{langs.length > 0 && <Chip>{L("lang")}: {foreignLangs(langs, lang)}</Chip>}{r.fo?.some((f) => f.k === "kto_guide") && <Chip>{L("kto_guide")}</Chip>}</div>
       <ul className="facts"><li><MapPin size={18} aria-hidden /><span>{ko ? r.addr : r.addrEn}{!ko && <small lang="ko">{r.addr}</small>}<a href={kakao(r.n, r)} {...ext}>{t("openMap")} <ExternalLink size={12} aria-hidden /></a></span></li>
         {r.tel && <li><Phone size={18} aria-hidden /><a href={`tel:${r.tel}`}>{r.tel}</a></li>}
-        {(hours || r.off) && <li><Clock size={18} aria-hidden /><span>{hours}{r.off && <small lang="ko">{t("closed")}: {r.off}</small>}</span></li>}</ul>
+        {(hours || r.off) && <li><Clock size={18} aria-hidden /><span>{hours}{r.off && <small>{t("closed")}: {off ?? <span lang="ko">{r.off}</span>}</small>}</span></li>}</ul>
       <div className="actions"><button aria-pressed={saved} onClick={useSaved}>{saved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />} {t(saved ? "savedBtn" : "save")}</button><button aria-pressed={visited} onClick={() => setState((x) => ({ visited: toggleMark(x.visited, id) }))}><CircleCheck size={16} /> {t(visited ? "visitedBtn" : "visit")}</button></div>
       {visited && <a className="review-link" href={`#/review/${encodeURIComponent(id)}`}>{t(review ? "editReview" : "writeReview")} <ArrowRight size={14} aria-hidden /></a>}
 
-      <section className="panel"><h2>{t("dietInfo")}</h2>{restricted ? <ul className="checks">{e.checks.map((c) => <CheckRow key={c.key} c={c} />)}</ul> : r.ev?.length ? <ul className="checks">{r.ev.filter((x, i, a) => a.findIndex((y) => y.s === x.s && y.w === x.w) === i).map((x) => <li className="check" key={x.s + x.w}><p className="ev"><b>{L(x.c)}</b> “{x.w}”<br /><a href={x.u} {...ext}>{x.s}</a>{x.d && ` · ${x.d}`}</p></li>)}</ul> : <p className="note">{t("noPrefs")} · <a href="#/restrictions">{t("editRes")}</a></p>}
-        {restricted && <button className="btn wide" onClick={() => setCard(true)}><MessageSquareText size={16} aria-hidden /> {t("staffCard")}</button>}<p className="note">{t("safety")}</p></section>
+      <section className="panel"><h2>{t("dietInfo")}</h2>{restricted ? <ul className="checks">{e.checks.map((c) => <CheckRow key={c.key} c={c} />)}</ul> : r.ev?.length ? <ul className="checks">{r.ev.filter((x, i, a) => a.findIndex((y) => y.s === x.s && y.w === x.w) === i).map((x) => <li className="check" key={x.s + x.w}><p className="ev"><b>{L(x.c)}</b> “{x.w}”<br /><a href={x.u} {...ext}>{x.s}</a>{x.t === "past" ? ` · ${t("pastScheme")}` : x.d && ` · ${x.d}`}</p></li>)}</ul> : <p className="note">{t("noPrefs")} · <a href="#/restrictions">{t("editRes")}</a></p>}
+        {restricted && <button className="btn wide" onClick={() => setCard(true)}><MessageSquareText size={16} aria-hidden /> {t("staffCard")}</button>}{chain && <p className="note"><a className="chain" href={chain.url} {...ext}>{t("allergenTable").replace("{x}", chain.brand)} <ExternalLink size={12} aria-hidden /></a><br />{t("allergenNote")}</p>}<p className="note">{t("safety")}</p></section>
 
       <section className="panel menu"><div className="sheet-head"><h2>{t("menu")}</h2>{showOk && okSet.size > 0 && okSet.size < r.m.length && <label className="switch"><input type="checkbox" checked={only} onChange={(x) => setOnly(x.target.checked)} /> {t("onlyOk")} {okSet.size}</label>}</div>
-        {r.m.length ? <>{menus.slice(0, n).map(([m, i]) => { const tn = menuName(m, lang, data.menuI18n), d = dishes[m[3]]?.[lang]; return <div className={`menu-row ${showOk && okSet.has(i) ? "ok" : ""}`} key={i}><span><b>{tn || m[0]}</b>{tn && <small lang="ko">{m[0]}</small>}{d && <small className="dish">{d}</small>}<span className="mtags">{(["pork", "beef", "spicy"] as const).filter((x) => m[2] & BIT[x]).map((x) => <i key={x}>{L(x)}</i>)}</span></span><em>{m[1] ? `${m[1].toLocaleString()}${t("won")}` : t("priceUnknown")}</em></div>; })}
+        {r.m.length ? <>{menus.slice(0, n).map(([m, i]) => { const tn = menuName(m, lang, data.menuI18n), d = dishes[m[3]]?.[lang === "ko" || lang === "ja" || lang === "zh" ? lang : "en"]; return <div className={`menu-row ${showOk && okSet.has(i) ? "ok" : ""}`} key={i}><span><b>{tn || m[0]}</b>{tn && <small lang="ko">{m[0]}</small>}{d && <small className="dish">{d}</small>}<span className="mtags">{(["pork", "beef", "spicy"] as const).filter((x) => m[2] & BIT[x]).map((x) => <i key={x}>{L(x)}</i>)}</span></span><em>{m[1] ? `${m[1].toLocaleString()}${t("won")}` : t("priceUnknown")}</em></div>; })}
           {menus.length > n && <button className="btn ghost wide" onClick={() => setN(99)}>{t("more")} ({menus.length - n})</button>}{showOk && okSet.size > 0 && <p className="note"><i className="key" /> {t("okMenu")}</p>}<p className="note">{t("menuNote")}</p></> : r.kto?.menu ? <p>{r.kto.menu}{r.kto.price && <small className="sub"> · {r.kto.price}</small>}<small className="note"> ({t("source")}: KTO, 2021-12)</small></p> : <p className="note">{t("noMenu")}</p>}</section>
 
+      <TravelerReviews id={id} />
       <section className="sources"><b>{t("source")}</b><p>{t("operating")}: {src(r.op[0]).title} ({r.op[1]})</p>{menuSrc.map((x) => <p key={x.id}>{t("menu")}: <a href={x.url} {...ext}>{x.title}</a></p>)}{osm && <p>© <a href="https://www.openstreetmap.org/copyright" {...ext}>OpenStreetMap contributors</a> (ODbL){osm.hrs && hours === osm.hrs && ` · ${t("hours")}`}</p>}{!ko && r.ens === "roman" && <p>{t("roman")}</p>}</section></div>
     {card && <Sheet title={t("staffCard")} onClose={() => setCard(false)}><div className="staff" lang="ko">{staffText(prefs).map((x) => <p key={x}>{x}</p>)}</div><p className="note">{t("staffHint")}</p></Sheet>}</div>;
 }
