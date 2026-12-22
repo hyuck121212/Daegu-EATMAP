@@ -73,7 +73,7 @@ export function RestaurantDetail({ id }: { id: string }) {
           {menus.length > n && <button className="btn ghost wide" onClick={() => setN(99)}>{t("more")} ({menus.length - n})</button>}{showOk && okSet.size > 0 && <p className="note"><i className="key" /> {t("okMenu")}</p>}<p className="note">{!priced && `${t("priceUnknown")} · `}{t("menuNote")}</p></> : r.kto?.menu ? <p>{r.kto.menu}{r.kto.price && <small className="sub"> · {r.kto.price}</small>}<small className="note"> ({t("source")}: KTO, 2021-12)</small></p> : <p className="note">{t("noMenu")}</p>}</section>
 
       <TravelerReviews id={id} />
-      <section className="sources"><b>{t("source")}</b><p>{t("operating")}: {src(r.op[0]).title} ({r.op[1]})</p>{menuSrc.map((x) => <p key={x.id}>{t("menu")}: <a href={x.url} {...ext}>{x.title}</a></p>)}{osm && <p>© <a href="https://www.openstreetmap.org/copyright" {...ext}>OpenStreetMap contributors</a> (ODbL){osm.hrs && hours === osm.hrs && ` · ${t("hours")}`}</p>}{!ko && r.ens === "roman" && <p>{t("roman")}</p>}</section></div>
+      <section className="sources"><b>{t("source")}</b><p>{t("operating")}: {src(r.op[0]).title} ({r.op[1]})</p>{menuSrc.map((x) => <p key={x.id}>{t("menu")}: <a href={x.url} {...ext}>{x.title}</a></p>)}{osm && <p>© <a href="https://www.openstreetmap.org/copyright" {...ext}>OpenStreetMap contributors</a> (ODbL){osm.hrs && hours === osm.hrs && ` · ${t("hours")}`}</p>}</section></div>
     {card && <Sheet title={t("staffCard")} onClose={() => setCard(false)}><div className="staff" lang="ko">{staffText(prefs).map((x) => <p key={x}>{x}</p>)}</div><p className="note">{t("staffHint")}</p></Sheet>}</div>;
 }
 

@@ -41,7 +41,7 @@ export function Welcome() {
       : <input className="field" value={nick} onChange={(e) => setNick(e.target.value)} maxLength={30} placeholder={t("nick")} aria-label={t("nick")} autoComplete="off" />}
     {f.err && <p className="error" role="alert">{t(f.err)}</p>}
     <button className="pill" type="submit" disabled={f.busy}>{t(on ? "loginBtn" : "signin")}</button>
-    {on ? <button type="button" className="link-btn guest" onClick={afterLogin}>{t("guestGo")}</button> : <p className="local-note">{t("localNote")}</p>}
+    {on && <button type="button" className="link-btn guest" onClick={afterLogin}>{t("guestGo")}</button>}
     <p className="bottom-link">{t(on ? "noAcc" : "noAccount")} <a href={on ? "#/signup" : "#/profile"}>{t(on ? "signUpLink" : "signup")}</a></p></form>;
 }
 
@@ -63,14 +63,14 @@ export function SignUp() {
 
 /** 이름과 국가 수정. 비회원은 기기에만, 회원은 서버에도 저장한다. */
 export function Profile() {
-  const { t } = useT(), { user, server } = useAccount(), p = useStore((s) => s.profile), [nick, setNick] = useState(p?.nick ?? ""), [from, setFrom] = useState(p?.from ?? "");
+  const { t } = useT(), { user } = useAccount(), p = useStore((s) => s.profile), [nick, setNick] = useState(p?.nick ?? ""), [from, setFrom] = useState(p?.from ?? "");
   const f = useSubmit(async () => { if (user) await updateMe({ name: nick, country: from }); else setState({ profile: { nick: nick.trim(), from: from.trim() } }); go(getState().onboarded ? "mypage" : "restrictions"); });
   return <form className="screen onboarding" onSubmit={f.submit} noValidate><Header title={t("editProfile")} onBack />
     <h2 className="create">{t(user ? "account" : "createAccount")}</h2>
     <input className="field" value={nick} onChange={(e) => setNick(e.target.value)} maxLength={30} placeholder={t(user ? "name" : "nick")} aria-label={t(user ? "name" : "nick")} autoComplete="off" />
     <input className="field" value={from} onChange={(e) => setFrom(e.target.value)} maxLength={30} placeholder={t("from")} aria-label={t("from")} autoComplete="off" />
     {f.err && <p className="error" role="alert">{t(f.err)}</p>}
-    <button className="pill" type="submit" disabled={f.busy}>{t("saveBtn")}</button>{!user && server === "off" && <p className="local-note">{t("localNote")}</p>}</form>;
+    <button className="pill" type="submit" disabled={f.busy}>{t("saveBtn")}</button></form>;
 }
 
 type Card = "halal" | "hindu" | "vegan" | "allergy" | "spice" | "other";

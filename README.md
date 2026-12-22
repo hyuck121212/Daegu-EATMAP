@@ -10,9 +10,12 @@
 
 ## 앱 시연
 
-<a href="https://hyuck121212.github.io/Daegu-EATMAP/media/app-demo.mp4"><img src="docs/media/app-demo.webp" width="270" alt="개선한 앱을 실제로 조작하는 영상: 가입, 음식 제약 선택, 추천 지도, 식당 상세, 후기, 언어 변경"></a>
+| 개선한 앱 (2026년 12월, 이 저장소) | 기존 팀 프로젝트 (2026년 1월, 아이디어톤 출품작) |
+| :---: | :---: |
+| <a href="https://hyuck121212.github.io/Daegu-EATMAP/media/app-demo.mp4"><img src="docs/media/app-demo.webp" width="270" alt="개선한 앱 시연: 가입, 음식 제약 선택, 추천 지도, 식당 상세, 후기, 언어 변경"></a> | <a href="https://hyuck121212.github.io/Daegu-EATMAP/media/team-demo.mp4"><img src="docs/media/team-demo.webp" width="270" alt="기존 팀 프로젝트 시연: 언어 선택, 음식 제약 선택, 지도, 식당 저장, 후기"></a> |
+| [▶ 전체 영상 재생 (약 1분)](https://hyuck121212.github.io/Daegu-EATMAP/media/app-demo.mp4) | [▶ 전체 영상 재생 (약 1분)](https://hyuck121212.github.io/Daegu-EATMAP/media/team-demo.mp4) |
 
-이 저장소의 앱을 로컬 서버에서 실행해 녹화한 영상입니다(약 1분, 소리 없음). 그림을 누르면 [큰 화면으로 재생](https://hyuck121212.github.io/Daegu-EATMAP/media/app-demo.mp4)됩니다. 화면 속 회원은 가상 인물이고 식당은 실제 데이터입니다.
+두 영상 모두 소리가 없습니다. 새 영상의 회원 Ana는 가상 인물이고, 팀 영상은 개인정보가 보이는 부분만 편집했습니다.
 
 | 음식 제약 선택 | 추천 구역 지도 | 추천 이유 | 식단 근거 | 직원에게 보여주기 |
 | :---: | :---: | :---: | :---: | :---: |
@@ -34,7 +37,7 @@
 | **남상혁 담당** | 데이터 수집·분석, 설문 및 인터뷰, 페르소나 설정, 추천 로직 설계, 발표 |
 | **이 저장소** (개인 재구현) | 아래 표의 복원과 개선 |
 
-원본 앱의 소스는 남아 있지 않아, 시연 영상과 발표 자료를 보고 코드를 모두 새로 작성했습니다. 개발에는 AI 코딩 도구(Claude Code)를 사용했습니다.
+원본 앱의 소스는 남아 있지 않아, 위의 팀 시연 영상과 발표 자료를 보고 코드를 모두 새로 작성했습니다. 개발에는 AI 코딩 도구(Claude Code)를 사용했습니다.
 
 | 되살린 것 | 새로 더한 것 |
 | --- | --- |

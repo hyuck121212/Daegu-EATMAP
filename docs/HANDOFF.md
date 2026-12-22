@@ -13,7 +13,6 @@ powershell -ExecutionPolicy Bypass -File scripts/verify.ps1 -E2E
 
 ## 남은 일
 
-- 팀 시연 영상을 공개해도 되는지 팀원에게 확인 (영상 속 음식 사진과 지도의 권리 포함)
 - 프로젝트 라이선스를 팀원과 결정
 - 식단 근거 확대: 식당에 직접 확인한 정보를 `data/curated/diet_evidence.json`에 출처와 함께 추가
 - AI로 번역한 6개 언어를 원어민에게 검수받기

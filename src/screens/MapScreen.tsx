@@ -13,7 +13,7 @@ const ZoneMap = lazy(() => import("../components/ZoneMap"));
 class Guard extends Component<{ fallback: ReactNode; children: ReactNode }> { state = { bad: false }; static getDerivedStateFromError() { return { bad: true }; } render() { return this.state.bad ? this.props.fallback : this.props.children; } }
 
 export function MapScreen() {
-  const { t, lang, L, ko } = useT(), rec = useRec(), { query } = useRoute();
+  const { t, lang, L } = useT(), rec = useRec(), { query } = useRoute();
   const { prefs, start, radius, offlineMap } = useStore((s) => s);
   const ask = query.get("list") === "ask", zid = query.get("zone");
   const [all, setAll] = useState(false), [msg, setMsg] = useState(""), [local, setLocal] = useState(false), [fail, setFail] = useState(false), [why, setWhy] = useState(false), [tall, setTall] = useState(false), [limit, setLimit] = useState(20), [open, setOpen] = useState(false);
@@ -63,8 +63,7 @@ export function MapScreen() {
         {!ask && selected.eligible.length > 0 && <><button className="why-btn" aria-expanded={why} onClick={() => { setWhy(!why); setTall(true); }}>{t("why")} <b>{(selected.score * 100).toFixed(0)}</b>/100</button>{why && <Why z={selected} />}</>}
         <div className="tabs" role="tablist"><button role="tab" aria-selected={!ask} onClick={() => nav({ zone: selected.zone.id, ask: false })}>{t("matched")} {selected.eligible.length}</button>{(selected.ask.length > 0 || ask) && <button role="tab" aria-selected={ask} onClick={() => nav({ zone: selected.zone.id, ask: true })}>{t("askTab")} {selected.ask.length}</button>}</div>
         {shown.length ? shown.slice(0, limit).map((s) => <RestaurantRow key={s.r.id} s={s} compact />) : <p className="note">{t("emptyZone")}</p>}
-        {shown.length > limit && <button className="btn ghost wide" onClick={() => setLimit(limit + 20)}>{t("more")} ({shown.length - limit})</button>}
-        {!ko && shown.length > 0 && <p className="note">{t("roman")}</p>}</section>}
+        {shown.length > limit && <button className="btn ghost wide" onClick={() => setLimit(limit + 20)}>{t("more")} ({shown.length - limit})</button>}</section>}
     </div></div>;
 }
 
@@ -76,5 +75,5 @@ function Why({ z }: { z: ZoneResult }) {
     ["p_rating", z.parts.rating, w.rating, i.ratings ? `${i.bayes.toFixed(2)} · ${t("ratingInfo")} ${i.ratings}` : t("noRating")], ["p_diversity", z.parts.diversity, w.diversity, `${i.categories} ${t("kinds")}`], ["p_foreign", z.parts.foreign, w.foreign, `${i.foreignYes}/${i.eligible} ${t("foreignInfo")}`],
   ] as const;
   return <div className="why">{rows.map(([k, v, wt, info]) => <div key={k}><span>{t(k)} <small>{t("weight")} {Math.round(wt * 100)}%</small></span><span className="bar" role="img" aria-label={`${Math.round(v * 100)}%`}><i style={{ width: `${v * 100}%` }} /></span><small>{info}</small></div>)}
-    <p className="note">{i.weighted !== i.eligible && `${t("halfWeight")}. `}{t("scoreNote")}</p></div>;
+    {i.weighted !== i.eligible && <p className="note">{t("halfWeight")}</p>}</div>;
 }

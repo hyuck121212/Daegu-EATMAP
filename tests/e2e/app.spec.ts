@@ -49,7 +49,7 @@ test("조건을 바꾸면 지도가 바로 바뀐다", async ({ page }) => {
 });
 
 test("조건 충족 0곳: 조건을 낮추지 않고 빈 결과와 확인 필요 목록을 준다", async ({ page }) => {
-  await open(page, "map", { prefs: { allergens: ["peanut"] } }); await expect(page.getByText("No verified match")).toBeVisible(); await expect(page.locator(".zone-dot")).toHaveCount(0);
+  await open(page, "map", { prefs: { allergens: ["peanut"] } }); await expect(page.getByText("No places match all your choices")).toBeVisible(); await expect(page.locator(".zone-dot")).toHaveCount(0);
   await page.getByRole("button", { name: /See ask-first/ }).click(); await mapReady(page); await expect(page.locator(".zone-dot.ask").first()).toBeVisible(); await expect(page.locator(".zone-dot.best")).toHaveCount(0);
   expect((await state(page)).prefs.allergens).toEqual(["peanut"]);
 });
